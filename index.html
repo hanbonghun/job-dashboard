@@ -1,216 +1,324 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>일일 공고 대시보드</title>
+  <title>일일 공고</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'urgent': '#E11D48',
+            'on-urgent': '#FFFFFF',
+            'urgent-container': '#FFF1F2',
+            'on-urgent-container': '#BE123C',
+            'match': '#059669',
+            'match-container': '#ECFDF5',
+            'on-match-container': '#047857',
+            'gap': '#D97706',
+            'gap-container': '#FFFBEB',
+            'on-gap-container': '#B45309',
+            'light-primary': '#2554E6',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#EFF4FF',
+            'light-on-primary-container': '#1E40AF',
+            'light-secondary': '#059669',
+            'light-tertiary': '#4F46E5',
+            'light-on-tertiary': '#FFFFFF',
+            'light-tertiary-container': '#EEF2FF',
+            'light-on-tertiary-container': '#3730A3',
+            'light-surface': '#F7F8FA',
+            'light-surface-container-lowest': '#FFFFFF',
+            'light-surface-container-low': '#F9FAFB',
+            'light-surface-container': '#F3F4F6',
+            'light-on-surface': '#111827',
+            'light-on-surface-variant': '#6B7280',
+            'light-outline-variant': '#E5E7EB',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '8px',
+            'md': '10px',
+            'lg': '12px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '12px',
+            'gutter-lg': '16px',
+            'gutter-xl': '24px',
+            'page-margin': '24px',
+          },
+          fontFamily: {
+            'display': ['"Inter"', 'sans-serif'],
+            'headline': ['"Noto Sans KR"', 'sans-serif'],
+            'title': ['"Noto Sans KR"', 'sans-serif'],
+            'body': ['"Noto Sans KR"', 'sans-serif'],
+            'label': ['"Noto Sans KR"', 'sans-serif'],
+            'mono': ['"JetBrains Mono"', 'monospace'],
+          },
+          fontSize: {
+            'headline-lg': ['22px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+            'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+            'body-md': ['14px', { lineHeight: '21px', fontWeight: '400' }],
+            'body-sm': ['13px', { lineHeight: '19px', fontWeight: '400' }],
+            'label-lg': ['13px', { lineHeight: '18px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+            'label-sm': ['12px', { lineHeight: '15px', fontWeight: '500' }],
+            'mono-sm': ['12px', { lineHeight: '15px', fontWeight: '500' }],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@500&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
   <style>
-    :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-2: #273449;
-      --border: #334155;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --t1-bg: rgba(16, 185, 129, 0.16);
-      --t1-fg: #34d399;
-      --t2-bg: rgba(56, 189, 248, 0.16);
-      --t2-fg: #38bdf8;
-      --t3-bg: rgba(148, 163, 184, 0.16);
-      --t3-fg: #cbd5e1;
-      --urgent-bg: rgba(244, 63, 94, 0.18);
-      --urgent-fg: #fb7185;
-      --board-bg: rgba(168, 85, 247, 0.2);
-      --board-fg: #d8b4fe;
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
     }
-    @media (prefers-color-scheme: light) {
-      :root {
-        --bg: #f8fafc;
-        --surface: #ffffff;
-        --surface-2: #f1f5f9;
-        --border: #e2e8f0;
-        --text: #0f172a;
-        --muted: #64748b;
-        --accent: #0284c7;
-        --t1-bg: #dcfce7;
-        --t1-fg: #15803d;
-        --t2-bg: #e0f2fe;
-        --t2-fg: #0369a1;
-        --t3-bg: #f1f5f9;
-        --t3-fg: #475569;
-        --urgent-bg: #ffe4e6;
-        --urgent-fg: #be123c;
-        --board-bg: #f3e8ff;
-        --board-fg: #7e22ce;
-      }
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.45;
-      -webkit-font-smoothing: antialiased;
-    }
-    .wrap { max-width: 1240px; margin: 0 auto; padding: 16px 14px 48px; }
-    header {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px;
-      margin-bottom: 14px;
-    }
-    h1 { font-size: 20px; margin: 0; letter-spacing: -0.02em; }
-    .updated { font-size: 12px; color: var(--muted); }
-
-    .kpis {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px;
-    }
-    .kpi {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-      padding: 10px 12px; cursor: pointer; transition: border-color .15s;
-    }
-    .kpi:hover { border-color: var(--accent); }
-    .kpi .label { font-size: 11px; color: var(--muted); }
-    .kpi .val { font-size: 20px; font-weight: 700; margin-top: 2px; }
-    .kpi.t1 .val { color: var(--t1-fg); }
-    .kpi.urgent .val { color: var(--urgent-fg); }
-
-    .controls {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-      padding: 12px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 10px;
-    }
-    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    input[type="search"], select {
-      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
-      border-radius: 8px; padding: 8px 10px; font-size: 14px; outline: none;
-    }
-    input[type="search"] { flex: 1 1 220px; min-width: 180px; }
-    input[type="search"]:focus, select:focus { border-color: var(--accent); }
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-    .chip {
-      border: 1px solid var(--border); background: var(--surface-2); color: var(--muted);
-      border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 600;
-      cursor: pointer; user-select: none;
-    }
-    .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .chip.urgent-chip.active { background: #e11d48; border-color: #e11d48; color: #fff; }
-    .count-bar {
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 12px; color: var(--muted); margin: 4px 2px 10px;
-    }
-
-    /* Cards (mobile default) */
-    .cards { display: grid; grid-template-columns: 1fr; gap: 10px; }
-    .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-      padding: 13px 14px; display: flex; flex-direction: column; gap: 7px;
-    }
-    .card.checked { opacity: 0.52; }
-    .card-top { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-    .badge {
-      display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px;
-    }
-    .badge.t1 { background: var(--t1-bg); color: var(--t1-fg); }
-    .badge.t2 { background: var(--t2-bg); color: var(--t2-fg); }
-    .badge.t3 { background: var(--t3-bg); color: var(--t3-fg); }
-    .badge.site { background: var(--surface-2); color: var(--muted); font-weight: 600; }
-    .badge.urgent { background: var(--urgent-bg); color: var(--urgent-fg); }
-    .badge.board { background: var(--board-bg); color: var(--board-fg); }
-    .company { font-size: 13px; color: var(--muted); font-weight: 600; }
-    .title { font-size: 15px; font-weight: 700; color: var(--text); margin: 0; }
-    .meta { font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 10px; }
-    .stack { font-size: 12px; color: var(--text); background: var(--surface-2); padding: 6px 8px; border-radius: 8px; }
-    .note { font-size: 12px; color: var(--muted); }
-    .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 2px; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 4px; text-decoration: none;
-      background: var(--accent); color: #fff; font-size: 12px; font-weight: 600;
-      padding: 6px 11px; border-radius: 8px;
-    }
-    .btn.secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); cursor: pointer; }
-    .empty { text-align: center; padding: 40px 16px; color: var(--muted); font-size: 14px; }
-
-    @media (min-width: 900px) {
-      .cards { grid-template-columns: repeat(2, 1fr); }
-    }
+    .icon-filled { font-variation-settings: 'FILL' 1, 'wght' 500; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body>
-  <div class="wrap">
-    <header>
-      <h1>공고 후보 대시보드</h1>
-      <div class="updated">업데이트: 2026-12-06 03:20 (KST)</div>
+<body class="bg-light-surface text-light-on-surface font-body min-h-screen antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar (Desktop & Mobile unified) -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <!-- Desktop Header (>= lg) -->
+      <div class="hidden lg:flex max-w-[1280px] mx-auto px-page-margin h-14 items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-xl h-full">
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">work</span>
+            <h1 class="font-title text-title-md text-light-on-surface">일일 공고</h1>
+          </div>
+
+          <nav id="dTabs" aria-label="공고 상태 필터" class="flex items-center gap-5 h-full">
+            <button data-tab="UNREVIEWED" type="button" class="d-tab h-full inline-flex items-center gap-1.5 border-b-2 border-light-primary text-light-primary font-label text-label-lg">
+              <span>미검토</span>
+              <span data-count="UNREVIEWED" class="font-display text-label-md tabular-nums">0</span>
+            </button>
+            <button data-tab="PLANNED" type="button" class="d-tab h-full inline-flex items-center gap-1.5 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg">
+              <span class="material-symbols-outlined text-[16px] text-light-tertiary" aria-hidden="true">bookmark</span>
+              <span>지원 예정</span>
+              <span data-count="PLANNED" class="font-display text-label-md text-light-tertiary tabular-nums">0</span>
+            </button>
+            <button data-tab="T1" type="button" class="d-tab h-full inline-flex items-center gap-1.5 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg">
+              <span>1티어</span>
+              <span data-count="T1" class="font-display text-label-md tabular-nums">0</span>
+            </button>
+            <button data-tab="URGENT" type="button" class="d-tab h-full inline-flex items-center gap-1.5 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg">
+              <span>마감 임박</span>
+              <span data-count="URGENT" class="font-display text-label-md text-urgent tabular-nums">0</span>
+            </button>
+            <button data-tab="ALL" type="button" class="d-tab h-full inline-flex items-center gap-1.5 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg">
+              <span>전체</span>
+              <span data-count="ALL" class="font-display text-label-md tabular-nums">0</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <span id="syncStatusDesktop" class="font-label text-label-sm text-light-on-surface-variant"></span>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">2026-12-06 03:31</span>
+          <button id="openSyncBtnDesktop" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-light-outline-variant text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">cloud_sync</span>
+            <span>기기 동기화</span>
+          </button>
+          <button id="dResetBtn" type="button" class="px-2.5 py-1 rounded text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container font-label text-label-md transition-colors">
+            초기화
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Sticky Header (< lg) -->
+      <div class="lg:hidden max-w-2xl mx-auto">
+        <div class="px-4 pt-3 pb-2 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">work</span>
+            <h1 class="font-title text-title-md text-light-on-surface">일일 공고</h1>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="syncStatusMobile" class="font-label text-label-sm text-light-on-surface-variant"></span>
+            <button id="openSyncBtnMobile" type="button" aria-label="기기 동기화 설정" class="inline-flex items-center gap-1 px-2 py-1 rounded border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">cloud_sync</span>
+              <span>동기화</span>
+            </button>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">12-06 03:31</span>
+          </div>
+        </div>
+
+        <div class="px-4 pb-2 flex items-center gap-2">
+          <label class="flex-1 relative flex items-center">
+            <span class="sr-only">공고 검색</span>
+            <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-2.5 pointer-events-none">search</span>
+            <input id="mSearchInput" type="search" placeholder="회사, 포지션, 스택 검색" class="w-full rounded bg-light-surface-container-low border border-light-outline-variant pl-8 pr-2.5 py-1.5 text-body-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none" />
+          </label>
+          <select id="mSortSelect" aria-label="정렬" class="rounded bg-light-surface-container-lowest border border-light-outline-variant px-2 py-1.5 font-label text-label-md text-light-on-surface focus:border-light-primary outline-none">
+            <option value="tier_deadline">추천순</option>
+            <option value="deadline">마감순</option>
+            <option value="collected">최신순</option>
+            <option value="company">회사순</option>
+          </select>
+        </div>
+
+        <nav id="mTabs" aria-label="공고 필터" class="px-4 flex items-center gap-4 overflow-x-auto no-scrollbar">
+          <button data-tab="UNREVIEWED" type="button" class="m-tab shrink-0 py-2 border-b-2 border-light-primary text-light-primary font-label text-label-md inline-flex items-center gap-1">
+            <span>미검토</span>
+            <span data-count="UNREVIEWED" class="font-display tabular-nums">0</span>
+          </button>
+          <button data-tab="PLANNED" type="button" class="m-tab shrink-0 py-2 border-b-2 border-transparent text-light-on-surface-variant font-label text-label-md inline-flex items-center gap-1">
+            <span>지원예정</span>
+            <span data-count="PLANNED" class="font-display text-light-tertiary tabular-nums">0</span>
+          </button>
+          <button data-tab="T1" type="button" class="m-tab shrink-0 py-2 border-b-2 border-transparent text-light-on-surface-variant font-label text-label-md inline-flex items-center gap-1">
+            <span>1티어</span>
+            <span data-count="T1" class="font-display tabular-nums">0</span>
+          </button>
+          <button data-tab="URGENT" type="button" class="m-tab shrink-0 py-2 border-b-2 border-transparent text-light-on-surface-variant font-label text-label-md inline-flex items-center gap-1">
+            <span>마감임박</span>
+            <span data-count="URGENT" class="font-display text-urgent tabular-nums">0</span>
+          </button>
+          <button data-tab="ALL" type="button" class="m-tab shrink-0 py-2 border-b-2 border-transparent text-light-on-surface-variant font-label text-label-md inline-flex items-center gap-1">
+            <span>전체</span>
+            <span data-count="ALL" class="font-display tabular-nums">0</span>
+          </button>
+        </nav>
+      </div>
     </header>
 
-    <div class="kpis">
-      <div class="kpi" id="kpiAll"><div class="label">전체 현행</div><div class="val" id="vAll">0</div></div>
-      <div class="kpi t1" id="kpiT1"><div class="label">1티어</div><div class="val" id="vT1">0</div></div>
-      <div class="kpi urgent" id="kpiUrgent"><div class="label">마감 임박 (D-7)</div><div class="val" id="vUrgent">0</div></div>
-      <div class="kpi" id="kpiUnreviewed"><div class="label">미검토</div><div class="val" id="vUnreviewed">0</div></div>
-    </div>
+    <!-- Desktop Main Workspace (>= lg) -->
+    <div class="hidden lg:flex max-w-[1280px] w-full mx-auto px-page-margin py-gutter-lg flex-col gap-gutter-lg">
+      <!-- Single Sleek Filter Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-sm flex-1">
+          <label class="relative flex items-center w-72">
+            <span class="sr-only">공고 검색</span>
+            <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none">search</span>
+            <input id="dSearchInput" type="search" placeholder="회사명, 포지션, 스택 검색" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant pl-9 pr-3 py-1.5 text-body-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none" />
+          </label>
 
-    <div class="controls">
-      <div class="row">
-        <input id="q" type="search" placeholder="회사명, 공고명, 스택(Java, AWS, AI...), 지역 검색..." />
-        <select id="sortBy" aria-label="정렬 기준">
-          <option value="tier_deadline">정렬: 티어순 → 마감임박순</option>
-          <option value="deadline">정렬: 마감 임박순</option>
-          <option value="collected">정렬: 최신 수집일순</option>
-          <option value="tier_collected">정렬: 티어순 → 최신 수집일순</option>
-          <option value="company">정렬: 회사명순</option>
-        </select>
-      </div>
-      <div class="row">
-        <div class="chips" id="tierChips">
-          <button class="chip active" data-val="ALL">티어 전체</button>
-          <button class="chip" data-val="1티어">1티어</button>
-          <button class="chip" data-val="2티어">2티어</button>
-          <button class="chip" data-val="3티어">3티어</button>
+          <select id="dTierSelect" aria-label="티어 필터" class="rounded bg-light-surface-container-lowest border border-light-outline-variant px-3 py-1.5 text-body-sm text-light-on-surface focus:border-light-primary outline-none">
+            <option value="ALL">모든 티어</option>
+            <option value="1티어">1티어</option>
+            <option value="2티어">2티어</option>
+            <option value="3티어">3티어</option>
+          </select>
+
+          <select id="dSiteSelect" aria-label="플랫폼 필터" class="rounded bg-light-surface-container-lowest border border-light-outline-variant px-3 py-1.5 text-body-sm text-light-on-surface focus:border-light-primary outline-none">
+            <option value="ALL">모든 플랫폼</option>
+            <option value="직행">직행</option>
+            <option value="원티드">원티드</option>
+            <option value="리멤버">리멤버</option>
+            <option value="잡코리아">잡코리아</option>
+            <option value="기타">기타</option>
+          </select>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <button id="dCopyPlannedBtn" type="button" class="hidden inline-flex items-center gap-1 px-3 py-1.5 rounded bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-md hover:opacity-90">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">content_copy</span>
+            <span>지원 예정 목록 복사</span>
+          </button>
+          <span id="dShownCount" class="font-label text-label-md text-light-on-surface-variant tabular-nums">0개 공고</span>
+          <select id="dSortSelect" aria-label="정렬 기준" class="rounded bg-light-surface-container-lowest border border-light-outline-variant px-3 py-1.5 text-body-sm text-light-on-surface focus:border-light-primary outline-none">
+            <option value="tier_deadline">추천순 (티어·마감)</option>
+            <option value="deadline">마감 임박순</option>
+            <option value="collected">최신 수집일순</option>
+            <option value="company">회사명순</option>
+          </select>
         </div>
       </div>
-      <div class="row">
-        <div class="chips" id="siteChips">
-          <button class="chip active" data-val="ALL">사이트 전체</button>
-          <button class="chip" data-val="직행">직행</button>
-          <button class="chip" data-val="원티드">원티드</button>
-          <button class="chip" data-val="리멤버">리멤버</button>
-          <button class="chip" data-val="잡코리아">잡코리아</button>
-          <button class="chip" data-val="기타">기타</button>
-        </div>
-      </div>
-      <div class="row">
-        <div class="chips" id="statusChips">
-          <button class="chip active" data-val="UNREVIEWED">미검토만</button>
-          <button class="chip" data-val="ALL">상태 전체</button>
-          <button class="chip" data-val="BOARD">보드 추가</button>
-          <button class="chip urgent-chip" id="urgentToggle" data-val="URGENT">마감 D-7 이내</button>
-        </div>
+
+      <!-- Master-Detail Workspace -->
+      <div class="grid grid-cols-12 gap-gutter-lg items-start">
+        <section aria-label="공고 목록" class="col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded overflow-hidden">
+          <div id="dJobList" class="divide-y divide-light-outline-variant max-h-[calc(100vh-170px)] overflow-y-auto"></div>
+        </section>
+
+        <main aria-label="선택된 공고 상세" class="col-span-7 sticky top-20 bg-light-surface-container-lowest border border-light-outline-variant rounded p-6">
+          <div id="dDetailPane"></div>
+        </main>
       </div>
     </div>
 
-    <div class="count-bar">
-      <span id="shownCount">표시 0건</span>
-      <span id="checkedInfo"></span>
-    </div>
+    <!-- Mobile Clean List Feed (< lg) -->
+    <main class="lg:hidden flex-1 flex flex-col max-w-2xl w-full mx-auto pb-8">
+      <div class="px-4 py-2 flex items-center justify-between gap-2 bg-light-surface">
+        <div class="flex items-center gap-2">
+          <span id="mCountLabel" class="font-label text-label-md text-light-on-surface-variant tabular-nums">0개 공고</span>
+          <select id="mSiteSelect" aria-label="플랫폼" class="rounded bg-light-surface-container-lowest border border-light-outline-variant px-2 py-0.5 font-label text-label-sm text-light-on-surface-variant outline-none">
+            <option value="ALL">전체 사이트</option>
+            <option value="직행">직행</option>
+            <option value="원티드">원티드</option>
+            <option value="리멤버">리멤버</option>
+            <option value="잡코리아">잡코리아</option>
+            <option value="기타">기타</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="mCopyPlannedBtn" type="button" class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">content_copy</span>
+            <span>목록 복사</span>
+          </button>
+          <button id="mResetBtn" type="button" class="font-label text-label-md text-light-primary">초기화</button>
+        </div>
+      </div>
 
-    <div class="cards" id="cards"></div>
+      <div id="mList" class="bg-light-surface-container-lowest border-y border-light-outline-variant divide-y divide-light-outline-variant"></div>
+    </main>
   </div>
 
-  <script>
-    const JOBS = [{"id": "SM하이플러스|백엔드 엔지니어 (Back-end Engineer)|https://zighang.com/recruitment/addfba17-704f-404d-95ae-b163ae55752b", "collected": "2026-12-06", "site": "직행(원티드)", "siteGroup": "직행", "company": "SM하이플러스", "title": "백엔드 엔지니어 (Back-end Engineer)", "role": "하이플러스 앱 금융·결제 API, PG·외부 연동, 동시성·멱등성·정산 배치", "career": "2~5년", "empType": "정규직", "region": "서울", "deadline": "2026-12-09 23:59", "deadlineIso": "2026-12-09", "stack": "맞음: Java, Spring Boot, PostgreSQL, AWS, 외부 연동·장애 추적 / 빠짐: Kafka(우대)", "tier": "1티어", "prioRaw": "1티어", "note": "마감 임박(D-3), 2025 AWS 전환 + SM그룹 AX 추진", "urls": ["https://zighang.com/recruitment/addfba17-704f-404d-95ae-b163ae55752b"], "status": "보드 추가"}, {"id": "스마일게이트 (캠퍼스 지점)|[AI센터] AI 웹서비스 개발 담당|https://zighang.com/recruitment/71233e53-2142-42c7-99e3-4fa74192d5bc", "collected": "2026-12-06", "site": "직행(사람인)", "siteGroup": "직행", "company": "스마일게이트 (캠퍼스 지점)", "title": "[AI센터] AI 웹서비스 개발 담당", "role": "AX 포털 고도화, AI 활용 웹서비스·플랫폼 설계·개발", "career": "3~15년(경계)", "empType": "정규직", "region": "경기 판교", "deadline": "채용 시 마감 (`12-02` 게시)", "deadlineIso": null, "stack": "맞음: Java, Spring Boot, REST API, DB 설계, AI 프로토타입, K8s·CI/CD(우대) / 빠짐: React·Vue(우대)", "tier": "1티어", "prioRaw": "1티어", "note": "대기업 AI센터(지점 분류로 중소 탭 노출), 경력기술서·포폴 제출", "urls": ["https://zighang.com/recruitment/71233e53-2142-42c7-99e3-4fa74192d5bc"], "status": "미검토"}, {"id": "삼일회계법인|Backend Engineer (AI-Native Application & Platform)|https://zighang.com/recruitment/c69701a3-bd9c-4ec9-9a9b-f05bd1832002", "collected": "2026-12-06", "site": "직행(인크루트)", "siteGroup": "직행", "company": "삼일회계법인", "title": "Backend Engineer (AI-Native Application & Platform)", "role": "AI Agent·MCP·Human-in-the-loop·RAG·응답 평가·가드레일·외부 연동 백엔드", "career": "경력무관", "empType": "정규직", "region": "서울", "deadline": "채용 시 마감 (`11-17` 게시)", "deadlineIso": null, "stack": "맞음: Java(필수 언어 택1), RDBMS·트랜잭션·비동기, Docker, Claude Code 검증, Agent·RAG·평가 / 빠짐: FastAPI·NestJS 실무", "tier": "1티어", "prioRaw": "1티어", "note": "AX+백엔드 교집합 최상, 경력무관", "urls": ["https://zighang.com/recruitment/c69701a3-bd9c-4ec9-9a9b-f05bd1832002"], "status": "미검토"}, {"id": "CJ대한통운|더운반 백엔드 개발 경력사원|https://zighang.com/recruitment/c5ba8f7d-f3c3-4897-9c93-ce0626a769f6", "collected": "2026-12-06", "site": "직행(캐치)", "siteGroup": "직행", "company": "CJ대한통운", "title": "더운반 백엔드 개발 경력사원", "role": "화물 운송·배차·정산 플랫폼 백엔드, 로그·데이터 장애 추적, AI 코딩 자동화", "career": "3년 이상(경계)", "empType": "정규직", "region": "서울", "deadline": "채용 시 마감 (`11-24` 게시)", "deadlineIso": null, "stack": "맞음: Java 21, Spring Boot 3.x, JPA, PostgreSQL, Redis, AWS, Docker, AI 코딩 에이전트 / 빠짐: RabbitMQ·K8s·Spring Batch 실무", "tier": "1티어", "prioRaw": "1티어", "note": "대기업 물류 플랫폼, 미니쉬 스택과 거의 일치", "urls": ["https://zighang.com/recruitment/c5ba8f7d-f3c3-4897-9c93-ce0626a769f6"], "status": "미검토"}, {"id": "메디팔|제품본부 Engineer|https://zighang.com/recruitment/9ca1827e-773b-4647-8c3a-6cdc40f50a6c", "collected": "2026-12-06", "site": "직행(원티드)", "siteGroup": "직행", "company": "메디팔", "title": "제품본부 Engineer", "role": "애프터닥·메디팔 AI(병원 예약·메시징·AI 상담) 백엔드·인프라·운영", "career": "3~11년(언어 무관, 경계)", "empType": "정규직", "region": "서울 선릉", "deadline": "상시채용 (`11-24` 게시)", "deadlineIso": null, "stack": "맞음: DB·비동기·동시성·중복·재시도, 외부 연동, IaC·모니터링, AI 코딩 검증 / 빠짐: Node.js·TS(우대 1순위), 음성인식", "tier": "1티어", "prioRaw": "1티어", "note": "2026 3분기 연속 흑자·1,000처, 전면 출근·고강도. 리서치 완료", "urls": ["https://zighang.com/recruitment/9ca1827e-773b-4647-8c3a-6cdc40f50a6c"], "status": "보드 추가"}, {"id": "NHN|AI 서비스 개발 / AI전환백엔드개발|https://zighang.com/recruitment/211161d1-07a4-4312-83fe-0a483285f480", "collected": "2026-12-06", "site": "직행", "siteGroup": "직행", "company": "NHN", "title": "AI 서비스 개발 / AI전환백엔드개발", "role": "사내 AI 협업툴 VectorDB·RAG·LLM 서비스 / Enterprise AX 플랫폼 백엔드", "career": "3년 이상 / 경력무관", "empType": "정규직", "region": "경기 판교", "deadline": "상시채용 (`10-08` / `09-30` 게시)", "deadlineIso": null, "stack": "맞음: Java, Spring, RDBMS, REST API, CI/CD, Claude Code, RAG·Agent 사이드 / 빠짐: 대규모 검색·vLLM 실무", "tier": "1티어", "prioRaw": "1티어", "note": "T인터뷰 라이브 코딩(AI전환은 Claude Code 활용), 중복 지원 확인 필요", "urls": ["https://zighang.com/recruitment/211161d1-07a4-4312-83fe-0a483285f480", "https://zighang.com/recruitment/48d7c984-c6c6-47d2-93bb-c970694c9c0c"], "status": "미검토"}, {"id": "에스지아이시스템|서버/백엔드 개발자 (Java/Spring, NCP, AI Agent 활용)|https://zighang.com/recruitment/feb465d8-f450-419b-bb5c-6ce1f7d4e436", "collected": "2026-12-06", "site": "직행(사람인)", "siteGroup": "직행", "company": "에스지아이시스템", "title": "서버/백엔드 개발자 (Java/Spring, NCP, AI Agent 활용)", "role": "공통 서비스 개발, NCP 운영, 장애 대응, 외부 연동 정합성", "career": "3년 이상(경계)", "empType": "정규직", "region": "서울", "deadline": "2027-01-09 23:59 (`12-03` 재게시)", "deadlineIso": "2027-01-09", "stack": "맞음: Java, Spring, AWS, AI Agent 활용·한계, 외부 연동 중복·누락·재처리 / 빠짐: NCP 실무", "tier": "1티어", "prioRaw": "1티어", "note": "기존 보드 검토 공고 연장·재게시, 회사 안정성 확인 필요", "urls": ["https://zighang.com/recruitment/feb465d8-f450-419b-bb5c-6ce1f7d4e436"], "status": "미검토"}, {"id": "콜러베이트(넷킬러)|Java 웹 개발자 (GCP / AI 도구 실무 활용)|https://zighang.com/recruitment/4809c4c2-4873-43bc-be2a-ad5742de87dd", "collected": "2026-12-06", "site": "직행(사람인)", "siteGroup": "직행", "company": "콜러베이트(넷킬러)", "title": "Java 웹 개발자 (GCP / AI 도구 실무 활용)", "role": "Collavate 글로벌 문서관리 SaaS, MCP·AI 에이전트 연동, 장애 대응", "career": "2년 이상", "empType": "정규직", "region": "경기", "deadline": "상시채용 (`12-05` 게시)", "deadlineIso": null, "stack": "맞음: Java, MySQL, Redis, AWS 운영(우대), Claude Code·Gemini CLI, 장애 분석 / 빠짐: GCP 실무(학습 가능 명시)", "tier": "1티어", "prioRaw": "1티어", "note": "동일 제품 공고 2건 중 택1 지원", "urls": ["https://zighang.com/recruitment/4809c4c2-4873-43bc-be2a-ad5742de87dd", "https://zighang.com/recruitment/63714b36-a0cb-4274-99be-086320af3d1b"], "status": "미검토"}, {"id": "만나컴퍼니|커머스 백엔드 개발자 (Spring Boot, 2~4년)|https://zighang.com/recruitment/6703bc48-ddde-4640-a9b3-f8d7bd6b31d2", "collected": "2026-12-06", "site": "직행(원티드)", "siteGroup": "직행", "company": "만나컴퍼니", "title": "커머스 백엔드 개발자 (Spring Boot, 2~4년)", "role": "Kfriday 주문·결제·취소·포인트, OIDC·웹훅, AWS 배포·모니터링, 운영 도구", "career": "2~4년", "empType": "정규직", "region": "서울", "deadline": "상시채용 (`10-26` 게시)", "deadlineIso": null, "stack": "맞음: Java, Spring Boot, Security, RDB 동시성, AWS, 테스트, 코드 리뷰 / 빠짐: 영어(우대)", "tier": "1티어", "prioRaw": "1티어", "note": "연차 구간·스택·업무 100% 일치, 합격보상 50만 원", "urls": ["https://zighang.com/recruitment/6703bc48-ddde-4640-a9b3-f8d7bd6b31d2"], "status": "미검토"}, {"id": "크레버스|AX Planning Team 백엔드엔지니어|https://zighang.com/recruitment/dab09172-470d-41ca-9816-891dcee68d34", "collected": "2026-12-06", "site": "직행(사람인)", "siteGroup": "직행", "company": "크레버스", "title": "AX Planning Team 백엔드엔지니어", "role": "학원 상담·운영 관리 B2B 서비스, AX 기반 업무 자동화", "career": "3~10년(경계)", "empType": "정규직", "region": "서울", "deadline": "2026-12-10 23:59 (`12-03` 게시)", "deadlineIso": "2026-12-10", "stack": "맞음: Java(또는 Kotlin), Spring, RDBMS, JPA, 클라우드, AI 도구 실무 / 빠짐: Kotlin 실무 비중", "tier": "1티어", "prioRaw": "1티어", "note": "코스닥 상장사, 마감 임박(D-4)", "urls": ["https://zighang.com/recruitment/dab09172-470d-41ca-9816-891dcee68d34"], "status": "미검토"}, {"id": "인젠트|JAVA개발자(연계개발)|https://zighang.com/recruitment/129aefee-e7bc-46a0-8f3c-98b8fc99d4fc", "collected": "2026-12-06", "site": "직행(점핏)", "siteGroup": "직행", "company": "인젠트", "title": "JAVA개발자(연계개발)", "role": "INZENT MCI 백엔드, MCP 등 AI 대응 기능, 대외 기관 연계 명세 구현", "career": "3~15년(경계)", "empType": "정규직", "region": "서울", "deadline": "2026-12-23 08:59 (`11-24` 게시)", "deadlineIso": "2026-12-23", "stack": "맞음: Java, Spring, Hibernate, 대외 연계, CI/CD·테스트, 오픈소스 기여(우대) / 빠짐: POSIX 소켓", "tier": "1티어", "prioRaw": "1티어", "note": "금융 연계 솔루션 강소기업", "urls": ["https://zighang.com/recruitment/129aefee-e7bc-46a0-8f3c-98b8fc99d4fc"], "status": "미검토"}, {"id": "에버엑스|[개발팀] Backend Engineer|https://www.wanted.co.kr/wd/375375", "collected": "2026-12-06", "site": "원티드", "siteGroup": "원티드", "company": "에버엑스", "title": "[개발팀] Backend Engineer", "role": "헬스케어 Java/Spring 백엔드 및 AWS 운영", "career": "경력 1년 이상", "empType": "정규직", "region": "서울", "deadline": "상시채용", "deadlineIso": null, "stack": "맞음: Java, Spring, AWS, 모니터링, 의료연동 / 빠짐: Kotlin(사이드), MLOps", "tier": "1티어", "prioRaw": "1티어", "note": "Spring·AWS·장애대응 실무 일치, 의료EMR 연동·AI한계 경험까지 우대 부합", "urls": ["https://www.wanted.co.kr/wd/375375"], "status": "미검토"}, {"id": "스파크펫|[Knollo] 백엔드 개발자 (Java/Spring)|https://www.wanted.co.kr/wd/398521", "collected": "2026-12-06", "site": "원티드", "siteGroup": "원티드", "company": "스파크펫", "title": "[Knollo] 백엔드 개발자 (Java/Spring)", "role": "반려동물 커머스 Java/Spring 백엔드 개발", "career": "경력 3~7년", "empType": "정규직", "region": "서울", "deadline": "2026-12-31", "deadlineIso": "2026-12-31", "stack": "맞음: Java, Spring, JPA, MyBatis, AWS, CI/CD / 빠짐: React, GA4", "tier": "1티어", "prioRaw": "1티어", "note": "Spring·JPA/MyBatis·AWS·쿠폰/포인트·AI활용까지 핵심 요건 전반 일치", "urls": ["https://www.wanted.co.kr/wd/398521"], "status": "미검토"}, {"id": "에프디|커머스 백엔드 개발자 (Spring Boot, 2~4년)|https://www.wanted.co.kr/wd/394480", "collected": "2026-12-06", "site": "원티드", "siteGroup": "원티드", "company": "에프디", "title": "커머스 백엔드 개발자 (Spring Boot, 2~4년)", "role": "커머스(주문·포인트) Spring Boot 백엔드", "career": "경력 2~4년", "empType": "정규직", "region": "서울", "deadline": "상시채용", "deadlineIso": null, "stack": "맞음: Java, Spring, AWS ECS, SQS, 동시성, 테스트 / 빠짐: OIDC, 헥사고날(실무)", "tier": "1티어", "prioRaw": "1티어", "note": "2~4년 경력·Spring·ECS·SQS·동시성·포인트·외부연동 실무와 핵심 요건 매우 일치", "urls": ["https://www.wanted.co.kr/wd/394480"], "status": "미검토"}, {"id": "브이디크럭스|JAVA 백엔드 개발자(3년-5년)|https://www.wanted.co.kr/wd/357124", "collected": "2026-12-06", "site": "원티드", "siteGroup": "원티드", "company": "브이디크럭스", "title": "JAVA 백엔드 개발자(3년-5년)", "role": "POS·키오스크·매장관리 Java 백엔드 개발", "career": "경력 3~5년", "empType": "정규직", "region": "서울", "deadline": "상시채용", "deadlineIso": null, "stack": "맞음: Java, Spring, JPA, MySQL, AWS, Terraform, 자격증 / 빠짐: Socket실무", "tier": "1티어", "prioRaw": "1티어", "note": "Spring·JPA·AWS·Terraform·자격증 등 필수·우대 요건 전반 일치", "urls": ["https://www.wanted.co.kr/wd/357124"], "status": "미검토"}, {"id": "뮤즈라이브(Muzlive)|백엔드 엔지니어(Java/Spring)|https://www.wanted.co.kr/wd/37473", "collected": "2026-12-06", "site": "원티드", "siteGroup": "원티드", "company": "뮤즈라이브(Muzlive)", "title": "백엔드 엔지니어(Java/Spring)", "role": "KiT Album Java/Spring 백엔드 개발·운영", "career": "경력 2~7년", "empType": "정규직", "region": "서울", "deadline": "상시채용", "deadlineIso": null, "stack": "맞음: Java, Spring Boot, MySQL, Redis, AWS, Git / 빠짐: 대용량트래픽 실무", "tier": "1티어", "prioRaw": "1티어", "note": "경력2~7년·Spring Boot·MySQL·Redis·AWS 주력 스택 실무 100% 일치", "urls": ["https://www.wanted.co.kr/wd/37473"], "status": "미검토"}, {"id": "휴머스온|솔루션 개발자(Backend)|https://www.wanted.co.kr/wd/390716", "collected": "2026-12-06", "site": "원티드", "siteGroup": "원티드", "company": "휴머스온", "title": "솔루션 개발자(Backend)", "role": "대용량 메시징·외부연동 Java 백엔드 솔루션 개발", "career": "경력 3~10년", "empType": "정규직", "region": "서울", "deadline": "상시채용", "deadlineIso": null, "stack": "맞음: Java, Spring Boot, MySQL/PostgreSQL, AWS, SQS / 빠짐: Oracle, ActiveMQ, Spring Batch", "tier": "1티어", "prioRaw": "1티어", "note": "Java/Spring·외부연동·알림·SQS 실무 부합, 대용량/PL은 보완 필요", "urls": ["https://www.wanted.co.kr/wd/390716"], "status": "미검토"}, {"id": "더즌(dozn)|개발본부 백엔드 개발자|https://www.wanted.co.kr/wd/392217", "collected": "2026-12-06", "site": "원티드", "siteGroup": "원티드", "company": "더즌(dozn)", "title": "개발본부 백엔드 개발자", "role": "펌뱅킹·가상계좌·금융기관 연동 및 어드민·배치 백엔드 개발", "career": "경력 1~5년", "empType": "정규직", "region": "서울", "deadline": "2026-12-31", "deadlineIso": "2026-12-31", "stack": "맞음: Java, Spring, MyBatis, SQL, Git / 빠짐: 펌뱅킹/PG, Oracle, Spring Batch, ELK", "tier": "1티어", "prioRaw": "1티어", "note": "경력·Java/Spring/MyBatis·외부연동·배치 실무가 핵심 업무와 직결", "urls": ["https://www.wanted.co.kr/wd/392217"], "status": "미검토"}, {"id": "더스윙|백엔드 개발자|https://www.wanted.co.kr/wd/399664", "collected": "2026-12-06", "site": "원티드", "siteGroup": "원티드", "company": "더스윙", "title": "백엔드 개발자", "role": "모빌리티·구독·IoT Kotlin/Spring 백엔드 개발", "career": "경력 3년 이상", "empType": "정규직", "region": "서울", "deadline": "2026-12-31", "deadlineIso": "2026-12-31", "stack": "맞음: Spring, RDBMS, Redis, AWS, Kotlin(사이드) / 빠짐: Kotlin/Kafka 실무, IoT/실시간 위치", "tier": "1티어", "prioRaw": "1티어", "note": "Kotlin 전환 허용, Spring·AWS·복잡 도메인·AI 업무 적용 강점 부합", "urls": ["https://www.wanted.co.kr/wd/399664"], "status": "미검토"}, {"id": "(주)아이지에이웍스|백엔드 엔지니어 (SCI 플랫폼)|https://career.rememberapp.co.kr/job/posting/357492", "collected": "2026-12-06", "site": "리멤버", "siteGroup": "리멤버", "company": "(주)아이지에이웍스", "title": "백엔드 엔지니어 (SCI 플랫폼)", "role": "데이터·AI 기반 SCI 플랫폼 백엔드 개발", "career": "경력 3~10년", "empType": "정규직", "region": "지역 확인필요", "deadline": "채용시 마감", "deadlineIso": null, "stack": "맞음: Java, Spring Boot, AWS(ECS·Lambda·SQS), Docker / 빠짐: Kotlin 실무, Athena·Kinesis", "tier": "1티어", "prioRaw": "1티어", "note": "Java·Spring·AWS(ECS·SQS·Lambda) 실무와 자격요건이 강하게 일치", "urls": ["https://career.rememberapp.co.kr/job/posting/357492"], "status": "미검토"}, {"id": "마카롱팩토리(마이클)|백엔드 엔지니어 - 서비스 개발 (2년 이상)|https://zighang.com/recruitment/f1103d21-90c0-4c74-bdab-71b2c4221e36", "collected": "2026-12-06", "site": "직행(리멤버)", "siteGroup": "직행", "company": "마카롱팩토리(마이클)", "title": "백엔드 엔지니어 - 서비스 개발 (2년 이상)", "role": "차량 정비 예약·커머스·정산 백엔드, 장애 분석, n8n·Slack·AI 스킬 운영 자동화", "career": "2~5년", "empType": "정규직", "region": "경기", "deadline": "채용 시 마감 (`12-01` 게시)", "deadlineIso": null, "stack": "맞음: Spring Boot, JPA, SQL, n8n, Slack 봇, Claude Code 스킬 / 빠짐: Kotlin 실무(필수 기재)", "tier": "2티어", "prioRaw": "2티어", "note": "업무 일치도 최상, 1차 AI Live Test", "urls": ["https://zighang.com/recruitment/f1103d21-90c0-4c74-bdab-71b2c4221e36"], "status": "미검토"}, {"id": "제이케이서치 (헤드헌팅, 와디즈 추정)|[이커머스/핀테크 중견기업] Java 백엔드 개발자|https://zighang.com/recruitment/960cc91f-56ac-431a-9f19-1d4e05d501ee", "collected": "2026-12-06", "site": "직행(사람인)", "siteGroup": "직행", "company": "제이케이서치 (헤드헌팅, 와디즈 추정)", "title": "[이커머스/핀테크 중견기업] Java 백엔드 개발자", "role": "회원·로그인·인증(OAuth2/OIDC)·권한 도메인 백엔드", "career": "3~12년(경계)", "empType": "정규직", "region": "경기 판교", "deadline": "2026-12-11 23:59 (`11-28` 게시)", "deadlineIso": "2026-12-11", "stack": "맞음: Java, Spring Boot, MySQL, REST API, 테스트, AWS, AI 도구 / 빠짐: GraphDB", "tier": "2티어", "prioRaw": "2티어", "note": "\"서포터·메이커\" 표현상 와디즈 추정, 마감 임박(D-5)", "urls": ["https://zighang.com/recruitment/960cc91f-56ac-431a-9f19-1d4e05d501ee"], "status": "미검토"}, {"id": "힐링페이퍼(강남언니)|[병원 운영 솔루션] 백엔드 개발자 (B2B SaaS)|https://zighang.com/recruitment/a1e5e28a-0ac5-4689-88e6-c8946453edc8", "collected": "2026-12-06", "site": "직행", "siteGroup": "직행", "company": "힐링페이퍼(강남언니)", "title": "[병원 운영 솔루션] 백엔드 개발자 (B2B SaaS)", "role": "미용 의료 병원 운영 B2B SaaS 설계·개발", "career": "2년 이상", "empType": "정규직", "region": "서울", "deadline": "상시채용 (`08-25` 게시)", "deadlineIso": null, "stack": "맞음: Java, Spring Boot, AWS, 테스트, AI Native / 빠짐: K8s·MSA·CQRS·MongoDB 실무", "tier": "2티어", "prioRaw": "2티어", "note": "미니쉬와 미용의료 병원 도메인 직결, 면접 허들 높음(코드리뷰·바레이저)", "urls": ["https://zighang.com/recruitment/a1e5e28a-0ac5-4689-88e6-c8946453edc8"], "status": "미검토"}, {"id": "엑셈|Java 개발자 (1년 이상)|https://zighang.com/recruitment/d82d6434-f7c2-4dee-8ae9-453911db90c8", "collected": "2026-12-06", "site": "직행(잡코리아)", "siteGroup": "직행", "company": "엑셈", "title": "Java 개발자 (1년 이상)", "role": "시스템 SW·APM 백엔드 API, 대용량 성능 데이터 파이프라인", "career": "2년 이상", "empType": "정규직", "region": "서울", "deadline": "상시채용 (`11-21` 게시)", "deadlineIso": null, "stack": "맞음: Java, Spring, RDBMS, Redis, AI 도구 생산성 / 빠짐: Netty·Kafka 실무", "tier": "2티어", "prioRaw": "2티어", "note": "코스닥 상장 APM 1위, 과제 테스트 있음", "urls": ["https://zighang.com/recruitment/d82d6434-f7c2-4dee-8ae9-453911db90c8"], "status": "미검토"}, {"id": "커리어커넥트 (헤드헌팅)|대형저축은행 IT이노베이션테크팀원|https://zighang.com/recruitment/a58bd3ab-f55b-469a-9aa8-3512fbcdbf0a", "collected": "2026-12-06", "site": "직행(사람인)", "siteGroup": "직행", "company": "커리어커넥트 (헤드헌팅)", "title": "대형저축은행 IT이노베이션테크팀원", "role": "계정계 제휴·대외업무 개발, AI 서비스 중계 AP 서버", "career": "2년 이상", "empType": "정규직", "region": "서울", "deadline": "2026-12-14 23:59 (`11-30` 게시)", "deadlineIso": "2026-12-14", "stack": "맞음: Java, Spring, REST API, 대외기관 연계 / 빠짐: LiteLLM·vLLM 운영", "tier": "2티어", "prioRaw": "2티어", "note": "금융권 정규직 + Java + AI 중계서버, 워드 자유 양식", "urls": ["https://zighang.com/recruitment/a58bd3ab-f55b-469a-9aa8-3512fbcdbf0a"], "status": "미검토"}, {"id": "빅케어|백엔드 (Backend) 개발자|https://zighang.com/recruitment/a91065f4-70ea-4d0c-871b-b0226e14dd33", "collected": "2026-12-06", "site": "직행(원티드)", "siteGroup": "직행", "company": "빅케어", "title": "백엔드 (Backend) 개발자", "role": "디지털 헬스케어 검진관리 앱·웹 백엔드 운영·API 개발", "career": "3년 이하", "empType": "정규직", "region": "서울", "deadline": "2026-12-31 23:59 (`12-02` 게시)", "deadlineIso": "2026-12-31", "stack": "맞음: Java, Spring Boot, JPA, REST API, AWS / 빠짐: 없음", "tier": "2티어", "prioRaw": "2티어", "note": "3년 이하 구간, 원티드 연봉 상위 6~10%·합격보상 50만 원", "urls": ["https://zighang.com/recruitment/a91065f4-70ea-4d0c-871b-b0226e14dd33"], "status": "미검토"}, {"id": "고위드|Backend Engineer (3년 이상)|https://zighang.com/recruitment/82210d23-2c51-49aa-baf0-1cdf94e087c8", "collected": "2026-12-06", "site": "직행(리멤버)", "siteGroup": "직행", "company": "고위드", "title": "Backend Engineer (3년 이상)", "role": "SaaS 지출최적화·IT기기 구독 백엔드, 외부 SaaS 연동·정합성", "career": "3~10년(경계)", "empType": "정규직", "region": "서울", "deadline": "채용 시 마감 (`09-16` 게시)", "deadlineIso": null, "stack": "맞음: Java, Spring Boot 3, JPA, RDB, 외부 연동, AI 코드 검증 / 빠짐: K8s·Kafka·GCP 실무", "tier": "2티어", "prioRaw": "2티어", "note": "외부 연동·정합성 중심, 9월 게시 상시", "urls": ["https://zighang.com/recruitment/82210d23-2c51-49aa-baf0-1cdf94e087c8"], "status": "미검토"}, {"id": "뤼튼테크놀로지스|Backend Engineer (Platform팀) / AX Backend Engineer (Java)|https://zighang.com/recruitment/42d45663-bce3-4036-a18f-7053845b83cf", "collected": "2026-12-06", "site": "직행(원티드)", "siteGroup": "직행", "company": "뤼튼테크놀로지스", "title": "Backend Engineer (Platform팀) / AX Backend Engineer (Java)", "role": "공통 백엔드·장애 감지·자동화 / 클라이언트 에이전틱 AI 플랫폼", "career": "3년 이상(경계)", "empType": "정규직", "region": "서울", "deadline": "상시채용 (`11-28` / `02-14` 게시)", "deadlineIso": null, "stack": "맞음: Java, Spring Boot, RDB, Redis, AWS, 모니터링, AI 검증 / 빠짐: Kafka 실무(Platform 필수)", "tier": "2티어", "prioRaw": "2티어", "note": "AX Backend(Java)는 2월 게시라 오픈 확인 필요, 실시간 코테", "urls": ["https://zighang.com/recruitment/42d45663-bce3-4036-a18f-7053845b83cf", "https://zighang.com/recruitment/2967ef39-433e-4628-8f86-ce3246ea6eb4"], "status": "미검토"}, {"id": "터보소프트|Product Software Engineer (Java 중심, 바이오의료)|https://zighang.com/recruitment/acf092ed-f5b2-45b3-bae7-d6d55e79e898", "collected": "2026-12-06", "site": "직행(잡코리아)", "siteGroup": "직행", "company": "터보소프트", "title": "Product Software Engineer (Java 중심, 바이오의료)", "role": "요구사항·도메인 모델링, 권한·승인·감사·알림, AI API 연동(폴백·비용)", "career": "경력무관", "empType": "정규직", "region": "충북", "deadline": "2026-12-15 23:59 (`12-01` 게시)", "deadlineIso": "2026-12-15", "stack": "맞음: Java, Spring Boot, JPA, MyBatis, PostgreSQL, Docker, Observability, AI 연동 / 빠짐: eGov, React/Vue", "tier": "2티어", "prioRaw": "2티어", "note": "충북 근무, 요구 역량 전반이 실무·사이드와 매우 일치", "urls": ["https://zighang.com/recruitment/acf092ed-f5b2-45b3-bae7-d6d55e79e898"], "status": "미검토"}, {"id": "블룸에이아이|콜브릿지(상담콜) 백엔드 개발자 (2~7년)|https://zighang.com/recruitment/7d9a2bae-c2ea-4da9-9062-9ee0919893d7", "collected": "2026-12-06", "site": "직행(잡코리아)", "siteGroup": "직행", "company": "블룸에이아이", "title": "콜브릿지(상담콜) 백엔드 개발자 (2~7년)", "role": "Callbridge AI Agent 콜봇 백엔드", "career": "2년 이상", "empType": "정규직", "region": "서울", "deadline": "2026-12-13 23:59 (`10-15` 게시)", "deadlineIso": "2026-12-13", "stack": "맞음: Code Agent, Java, Spring Boot, MySQL 트랜잭션·Lock, Docker, Jenkins / 빠짐: PHP 혼용 여부", "tier": "2티어", "prioRaw": "2티어", "note": "AI 콜봇 백엔드, PHP 비중 확인 필요", "urls": ["https://zighang.com/recruitment/7d9a2bae-c2ea-4da9-9062-9ee0919893d7"], "status": "미검토"}, {"id": "AJ네트웍스|Backend Engineer Jr.|https://zighang.com/recruitment/8c4d5978-5be7-44cc-a499-7f6f0ed4249d", "collected": "2026-12-06", "site": "직행(캐치)", "siteGroup": "직행", "company": "AJ네트웍스", "title": "Backend Engineer Jr.", "role": "B2C·B2B API, 기간계 전환, 장애 1차 대응", "career": "1~4년", "empType": "정규직", "region": "서울", "deadline": "채용 시 마감 (`10-24` 게시)", "deadlineIso": null, "stack": "맞음: Java, Spring Boot, JPA·MyBatis, PostgreSQL, Redis, SQLD·오픈소스(우대) / 빠짐: Kafka·Oracle 실무", "tier": "2티어", "prioRaw": "2티어", "note": "기존 지원한 SK렌터카 Jr.와 공고 문구 유사(동일 포지션 여부 확인 필요)", "urls": ["https://zighang.com/recruitment/8c4d5978-5be7-44cc-a499-7f6f0ed4249d"], "status": "미검토"}, {"id": "페이타랩(패스오더)|Backend Developer(Kotlin, Spring, MSA)|https://www.wanted.co.kr/wd/325718", "collected": "2026-12-06", "site": "원티드", "siteGroup": "원티드", "company": "페이타랩(패스오더)", "title": "Backend Developer(Kotlin, Spring, MSA)", "role": "패스오더 주문·결제 도메인 백엔드 개발", "career": "신입~10년", "empType": "정규직", "region": "서울", "deadline": "상시채용", "deadlineIso": null, "stack": "맞음: Java, Spring, PostgreSQL, AWS, AI도구 / 빠짐: Kotlin·MSA·DDD(실무)", "tier": "2티어", "prioRaw": "2티어", "note": "Java·PG·AWS·AI활용 강점이나 Kotlin·MSA·DDD 실무 경험 부족", "urls": ["https://www.wanted.co.kr/wd/325718"], "status": "미검토"}, {"id": "에스케이그룹 (SK)|[SK inc.(AX)] AI 기반 차세대 통신 BSS/OSS(NOVA) 응용개발 분야 전문가|https://www.wanted.co.kr/wd/396834", "collected": "2026-12-06", "site": "원티드", "siteGroup": "원티드", "company": "에스케이그룹 (SK)", "title": "[SK inc.(AX)] AI 기반 차세대 통신 BSS/OSS(NOVA) 응용개발 분야 전문가", "role": "AI 활용 통신 차세대 BSS/OSS Java 응용개발", "career": "경력 3년 이상", "empType": "정규직", "region": "서울", "deadline": "2026-12-25", "deadlineIso": "2026-12-25", "stack": "맞음: Java, Spring, SQL, 외부연계, AI도구, AWS / 빠짐: 통신BSS/OSS, 대형SI", "tier": "2티어", "prioRaw": "2티어", "note": "Java·Spring·SQL·AI활용·연계 실무 부합하나 통신 도메인·대형 SI 경험 부재", "urls": ["https://www.wanted.co.kr/wd/396834"], "status": "미검토"}, {"id": "휴머스온|서비스 운영/개발자(Backend)|https://www.wanted.co.kr/wd/395027", "collected": "2026-12-06", "site": "원티드", "siteGroup": "원티드", "company": "휴머스온", "title": "서비스 운영/개발자(Backend)", "role": "다채널 메시징 Java/Spring 백엔드 개발·운영", "career": "경력 2~10년", "empType": "정규직", "region": "서울", "deadline": "상시채용", "deadlineIso": null, "stack": "맞음: Java, Spring, JPA, MyBatis, Redis, Jenkins, Grafana / 빠짐: Kafka(실무), Netty", "tier": "2티어", "prioRaw": "2티어", "note": "Spring·JPA/MyBatis·Redis·알림·운영 실무 부합, Kafka실무·Netty는 부족", "urls": ["https://www.wanted.co.kr/wd/395027"], "status": "미검토"}, {"id": "빗썸|Backend 개발자 (3년 이상)|https://www.wanted.co.kr/wd/373382", "collected": "2026-12-06", "site": "원티드", "siteGroup": "원티드", "company": "빗썸", "title": "Backend 개발자 (3년 이상)", "role": "가상자산 거래소 Java/Spring 백엔드 개발", "career": "경력 3~18년", "empType": "정규직", "region": "서울", "deadline": "상시채용", "deadlineIso": null, "stack": "맞음: Java, Spring, JPA, QueryDSL, Redis, AWS, 정합성 / 빠짐: 거래소도메인, 대용량실무", "tier": "2티어", "prioRaw": "2티어", "note": "필수 스택·정합성 실무는 모두 일치하나 거래소 도메인·대용량 트래픽 실무 부재", "urls": ["https://www.wanted.co.kr/wd/373382"], "status": "미검토"}, {"id": "샘표식품|대외 웹채널 클라우드 플랫폼 운영·개발 리드 (경영혁신본부)|https://www.wanted.co.kr/wd/311709", "collected": "2026-12-06", "site": "원티드", "siteGroup": "원티드", "company": "샘표식품", "title": "대외 웹채널 클라우드 플랫폼 운영·개발 리드 (경영혁신본부)", "role": "대외 웹 클라우드 운영·외주관리 리드", "career": "경력 3~15년", "empType": "정규직", "region": "서울", "deadline": "상시채용", "deadlineIso": null, "stack": "맞음: Java, AWS, Terraform, CI/CD, 모니터링 / 빠짐: 외주관리(RFP/SLA), 리드경험", "tier": "2티어", "prioRaw": "2티어", "note": "Java·AWS·모니터링은 맞으나 리드 및 외주관리(RFP/SLA) 경험 부족", "urls": ["https://www.wanted.co.kr/wd/311709"], "status": "미검토"}, {"id": "드림어스컴퍼니|콘텐츠 플랫폼 백엔드 개발(3년 이상)|https://www.wanted.co.kr/wd/376669", "collected": "2026-12-06", "site": "원티드", "siteGroup": "원티드", "company": "드림어스컴퍼니", "title": "콘텐츠 플랫폼 백엔드 개발(3년 이상)", "role": "미디어 입수·트랜스코딩·스트리밍 백엔드 및 백오피스 개발", "career": "경력 3년 이상", "empType": "정규직", "region": "서울", "deadline": "상시채용", "deadlineIso": null, "stack": "맞음: Java, Spring, RDBMS, JPA, AWS, SQS / 빠짐: NoSQL 실무, FFmpeg/미디어 처리, Kafka 실무", "tier": "2티어", "prioRaw": "2티어", "note": "Java/Spring·AWS·백오피스는 적합하나 미디어·트랜스코딩 도메인 실무 부재", "urls": ["https://www.wanted.co.kr/wd/376669"], "status": "미검토"}, {"id": "롯데카드|서버 개발자|https://www.wanted.co.kr/wd/400069", "collected": "2026-12-06", "site": "원티드", "siteGroup": "원티드", "company": "롯데카드", "title": "서버 개발자", "role": "롯데카드 채널계 Java/Spring 서버 운영 및 개발", "career": "경력 3~8년", "empType": "정규직", "region": "서울", "deadline": "상시채용", "deadlineIso": null, "stack": "맞음: Java, Spring Boot, Git, CI/CD, RDB / 빠짐: Oracle 직접 경험, 금융/결제 도메인, 대용량 트래픽", "tier": "2티어", "prioRaw": "2티어", "note": "Java/Spring 3년·장애대응 적합, 필수 Oracle·금융 도메인 실무는 부족", "urls": ["https://www.wanted.co.kr/wd/400069"], "status": "미검토"}, {"id": "에스케이그룹 (SK)|[SK inc.(AX)] 전사 통합 Image 솔루션 제공 플랫폼 Application 개발.운영 PL|https://www.wanted.co.kr/wd/387349", "collected": "2026-12-06", "site": "원티드", "siteGroup": "원티드", "company": "에스케이그룹 (SK)", "title": "[SK inc.(AX)] 전사 통합 Image 솔루션 제공 플랫폼 Application 개발.운영 PL", "role": "전사 통합 Image 플랫폼 Application 개발·운영 PL", "career": "경력 3년 이상", "empType": "정규직", "region": "서울", "deadline": "상시채용", "deadlineIso": null, "stack": "맞음: Java, Spring Boot, RDB, Jenkins, AWS / 빠짐: React, Oracle, Kafka 실무, Vision/PL", "tier": "2티어", "prioRaw": "2티어", "note": "Java/Spring·장애대응·CI/CD는 적합하나 React·Kafka 실무·PL 부담", "urls": ["https://www.wanted.co.kr/wd/387349"], "status": "미검토"}, {"id": "(주)뷰티셀렉션|[AX Dept] FDE (Forward Deployed Engineer)|https://career.rememberapp.co.kr/job/posting/331534", "collected": "2026-12-06", "site": "리멤버", "siteGroup": "리멤버", "company": "(주)뷰티셀렉션", "title": "[AX Dept] FDE (Forward Deployed Engineer)", "role": "소비재 사내 플랫폼 및 멀티에이전트 백엔드(FDE)", "career": "경력 3년 이상", "empType": "정규직", "region": "지역 확인필요", "deadline": "채용시 마감", "deadlineIso": null, "stack": "맞음: Spring, PostgreSQL, AWS, Grafana, AI/Agent(사이드·POC) / 빠짐: Kotlin 실무, 멀티에이전트(A2A) 프로덕션", "tier": "2티어", "prioRaw": "2티어", "note": "Spring·AWS·PG 실무 충족하나 Kotlin·멀티에이전트는 사이드·POC 위주", "urls": ["https://career.rememberapp.co.kr/job/posting/331534"], "status": "미검토"}, {"id": "(주)휴머스온|솔루션 유지보수 개발자(Backend)|https://career.rememberapp.co.kr/job/posting/345207", "collected": "2026-12-06", "site": "리멤버", "siteGroup": "리멤버", "company": "(주)휴머스온", "title": "솔루션 유지보수 개발자(Backend)", "role": "대량 메시지 발송 솔루션 유지보수 백엔드", "career": "경력 3~10년", "empType": "정규직", "region": "지역 확인필요", "deadline": "채용시 마감", "deadlineIso": null, "stack": "맞음: Java, Spring Boot, MySQL, MyBatis, Redis, 알림·장애대응 / 빠짐: Oracle, 대량 발송 솔루션 운영", "tier": "2티어", "prioRaw": "2티어", "note": "Java·Spring·알림·장애대응 실무 적합, Oracle·솔루션 유지보수는 부재", "urls": ["https://career.rememberapp.co.kr/job/posting/345207"], "status": "미검토"}, {"id": "㈜나이스코어|[NICE코어] 백엔드 개발자(Java/Spring) 경력 채용|https://www.jobkorea.co.kr/Recruit/GI_Read/50480973", "collected": "2026-12-06", "site": "잡코리아", "siteGroup": "잡코리아", "company": "㈜나이스코어", "title": "[NICE코어] 백엔드 개발자(Java/Spring) 경력 채용", "role": "Java/Spring 백엔드 개발 및 서버·데이터 관리", "career": "경력3년↑", "empType": "정규직", "region": "서울 금천구", "deadline": "~01/31(일)", "deadlineIso": "2027-01-31", "stack": "맞음: Java, Spring, REST API / 빠짐: 상세 요건 미기재", "tier": "2티어", "prioRaw": "2티어", "note": "Java/Spring·3년↑ 조건 부합하나 공고 본문 상세 정보 부족", "urls": ["https://www.jobkorea.co.kr/Recruit/GI_Read/50480973"], "status": "미검토"}, {"id": "㈜사랑모아금융서비스|(주)사랑모아금융서비스 IT팀 경력 사원 채용(백엔드 개발자)|https://www.jobkorea.co.kr/Recruit/GI_Read/50484738", "collected": "2026-12-06", "site": "잡코리아", "siteGroup": "잡코리아", "company": "㈜사랑모아금융서비스", "title": "(주)사랑모아금융서비스 IT팀 경력 사원 채용(백엔드 개발자)", "role": "IT팀 Java/MySQL 백엔드 개발 및 유지보수", "career": "신입·경력", "empType": "정규직", "region": "부산 부산진구", "deadline": "~01/04(월)", "deadlineIso": "2027-01-04", "stack": "맞음: Java, MySQL, 서버관리 / 빠짐: Oracle, JS, 그룹웨어", "tier": "2티어", "prioRaw": "2티어", "note": "Java·MySQL 실무와 연차 조건 부합, Oracle·그룹웨어는 미경험", "urls": ["https://www.jobkorea.co.kr/Recruit/GI_Read/50484738"], "status": "미검토"}, {"id": "SionicAI|Backend Developer|https://zighang.com/recruitment/c3bfb81f-274b-4c85-9049-87ced83d579c", "collected": "2026-12-06", "site": "직행(원티드)", "siteGroup": "직행", "company": "SionicAI", "title": "Backend Developer", "role": "멀티 LLM 라우팅·과금 파이프라인·장애 폴백 플랫폼", "career": "3년 이상(경계)", "empType": "정규직", "region": "서울", "deadline": "상시채용 (`10-28` 게시)", "deadlineIso": null, "stack": "맞음: Spring, PostgreSQL, Redis, 장애 대응, AI 코딩 검증 / 빠짐: Kotlin·WebFlux·K8s·OCI 실무", "tier": "3티어", "prioRaw": "3티어", "note": "시리즈A 250억, AX 백엔드 최상위 포지션(허들 높음)", "urls": ["https://zighang.com/recruitment/c3bfb81f-274b-4c85-9049-87ced83d579c"], "status": "미검토"}, {"id": "웨이업|PG서비스 개발/운영 (Java, Spring)|https://zighang.com/recruitment/3f59eea2-6ce9-4a5c-80c7-c7406acc5aab", "collected": "2026-12-06", "site": "직행(사람인)", "siteGroup": "직행", "company": "웨이업", "title": "PG서비스 개발/운영 (Java, Spring)", "role": "결제 서버·어드민·정산, 외부 금융사 API 연동", "career": "경력무관", "empType": "정규직", "region": "경기", "deadline": "2027-01-04 23:59 (`12-05` 게시)", "deadlineIso": "2027-01-04", "stack": "맞음: Java, Spring Boot, JPA, QueryDSL, SQL 최적화, AI 코드 개발 / 빠짐: PG 실무, 프론트 기본", "tier": "3티어", "prioRaw": "3티어", "note": "PG 결제·정산 도메인 진입용", "urls": ["https://zighang.com/recruitment/3f59eea2-6ce9-4a5c-80c7-c7406acc5aab"], "status": "미검토"}, {"id": "인스피언|Java 기반 EAI 개발자|https://zighang.com/recruitment/8f0f8b31-808c-4587-ae3b-f9a3b7bd343c", "collected": "2026-12-06", "site": "직행(사람인)", "siteGroup": "직행", "company": "인스피언", "title": "Java 기반 EAI 개발자", "role": "SAP·외부 시스템 API/EAI 연계, 모니터링·장애 대응", "career": "경력무관", "empType": "정규직", "region": "서울", "deadline": "2027-01-02 23:59 (`12-04` 게시)", "deadlineIso": "2027-01-02", "stack": "맞음: Java, Spring Boot, SQL, API·연계, 장애 대응, 정보처리기사 / 빠짐: SAP PO/IS·Kafka 실무", "tier": "3티어", "prioRaw": "3티어", "note": "코스닥 상장 EAI 기업, 과제 전형", "urls": ["https://zighang.com/recruitment/8f0f8b31-808c-4587-ae3b-f9a3b7bd343c"], "status": "미검토"}, {"id": "마크애니|[경력] 백엔드 개발자 (Java/Spring)|https://zighang.com/recruitment/603e7065-f406-4ad2-bf8e-5ab7bb41bdc2", "collected": "2026-12-06", "site": "직행(잡코리아)", "siteGroup": "직행", "company": "마크애니", "title": "[경력] 백엔드 개발자 (Java/Spring)", "role": "정보보안 솔루션 백엔드 개발", "career": "3년 이상(경계)", "empType": "정규직", "region": "서울", "deadline": "2026-12-10 23:59 (`11-10` 게시)", "deadlineIso": "2026-12-10", "stack": "맞음: Java, Spring Boot, PostgreSQL, REST API, Git / 빠짐: 상세 업무 미기재", "tier": "3티어", "prioRaw": "3티어", "note": "정보보안 중견/강소, 마감 임박(D-4)", "urls": ["https://zighang.com/recruitment/603e7065-f406-4ad2-bf8e-5ab7bb41bdc2"], "status": "미검토"}, {"id": "빅링크에이아이|생성형 AI 빅데이터 마케팅 플랫폼 백엔드(JAVA)|https://zighang.com/recruitment/60376b00-c563-4d79-bd21-9507a86c1b7c", "collected": "2026-12-06", "site": "직행(사람인)", "siteGroup": "직행", "company": "빅링크에이아이", "title": "생성형 AI 빅데이터 마케팅 플랫폼 백엔드(JAVA)", "role": "커머스·결제 API + OpenAI·HyperCLOVA X API 연동", "career": "경력무관", "empType": "정규직", "region": "서울", "deadline": "채용 시 마감 (`11-30` 게시)", "deadlineIso": null, "stack": "맞음: Java, Spring Boot, JPA, MyBatis, AWS, Linux, 생성형 AI API / 빠짐: 규모·안정성 미확인", "tier": "3티어", "prioRaw": "3티어", "note": "포폴 필수, 라이브 코딩 가능", "urls": ["https://zighang.com/recruitment/60376b00-c563-4d79-bd21-9507a86c1b7c"], "status": "미검토"}, {"id": "널리소프트(쌤157)|백엔드 개발자 (Java)|https://zighang.com/recruitment/540b4136-e3a0-4b2e-8ac4-f7452849506d", "collected": "2026-12-06", "site": "직행(원티드)", "siteGroup": "직행", "company": "널리소프트(쌤157)", "title": "백엔드 개발자 (Java)", "role": "AI 세금신고 쌤157 서버 개발·운영·데이터 모니터링", "career": "4년 이하", "empType": "정규직", "region": "서울", "deadline": "상시채용 (`11-17` 게시)", "deadlineIso": null, "stack": "맞음: Java, RDBMS, 인프라·장애 안정화 / 빠짐: 대규모 트래픽 실무", "tier": "3티어", "prioRaw": "3티어", "note": "최근 장애 후 안정화 인력 채용, 포폴·GitHub 필수", "urls": ["https://zighang.com/recruitment/540b4136-e3a0-4b2e-8ac4-f7452849506d"], "status": "미검토"}, {"id": "포밸류소프트|금융권 SI 프로젝트 Java/Agent 개발|https://zighang.com/recruitment/955b4e9a-bee9-4582-b5df-3003e5b6e23d", "collected": "2026-12-06", "site": "직행(그룹바이)", "siteGroup": "직행", "company": "포밸류소프트", "title": "금융권 SI 프로젝트 Java/Agent 개발", "role": "금융권 SI 프로젝트 투입, Spring Boot·API 연계·Agent/RAG", "career": "2~20년", "empType": "정규직", "region": "서울(의왕 우대)", "deadline": "상시채용 (`08-20` 게시)", "deadlineIso": null, "stack": "맞음: Spring Boot, API 연계, Agent·RAG / 빠짐: JSP·jQuery, 금융권 SI 경력", "tier": "3티어", "prioRaw": "3티어", "note": "금융 SI 진입용(상주)", "urls": ["https://zighang.com/recruitment/955b4e9a-bee9-4582-b5df-3003e5b6e23d"], "status": "미검토"}, {"id": "솔리데오|AX사업본부 AX플랫폼운영팀 공공 BrityWorks 운영|https://zighang.com/recruitment/367141ef-7e94-4dfe-8b24-78b6e075f375", "collected": "2026-12-06", "site": "직행(잡코리아)", "siteGroup": "직행", "company": "솔리데오", "title": "AX사업본부 AX플랫폼운영팀 공공 BrityWorks 운영", "role": "공공 AX 플랫폼 운영·개발", "career": "3년 이상(경계)", "empType": "정규직", "region": "서울", "deadline": "2027-01-01 23:59 (`11-02` 게시)", "deadlineIso": "2027-01-01", "stack": "맞음: Java, Spring, RAG·LLMOps / 빠짐: 전자정부프레임워크", "tier": "3티어", "prioRaw": "3티어", "note": "공공 AX 운영(SI/SM 성격)", "urls": ["https://zighang.com/recruitment/367141ef-7e94-4dfe-8b24-78b6e075f375"], "status": "미검토"}, {"id": "뉴로엑스티|의료 연동 · 플랫폼 엔지니어|https://zighang.com/recruitment/e098ad6f-e488-4685-9557-cf8bbd8e4510", "collected": "2026-12-06", "site": "직행(사람인)", "siteGroup": "직행", "company": "뉴로엑스티", "title": "의료 연동 · 플랫폼 엔지니어", "role": "EMR·PACS 연동, mTLS·인증서, AWS EKS·k3s, 팀 AI 규칙 자동화", "career": "3~7년(경계)", "empType": "정규직", "region": "서울", "deadline": "2027-01-24 23:59 (`11-29` 게시)", "deadlineIso": "2027-01-24", "stack": "맞음: EMR 연동, mTLS, AWS, Terraform, 팀 AI 리뷰·규칙 / 빠짐: Python·Go, HL7/DICOM, K8s 운영 실무", "tier": "3티어", "prioRaw": "3티어", "note": "업무 결은 완벽하나 필수 언어·K8s 실무 갭", "urls": ["https://zighang.com/recruitment/e098ad6f-e488-4685-9557-cf8bbd8e4510"], "status": "미검토"}, {"id": "에어스메디컬 / 피에프씨테크놀로지스|AX Engineer / AI Platform Engineer|https://zighang.com/recruitment/0d96d7af-9c62-439e-bd57-c26e0e71a551", "collected": "2026-12-06", "site": "직행", "siteGroup": "직행", "company": "에어스메디컬 / 피에프씨테크놀로지스", "title": "AX Engineer / AI Platform Engineer", "role": "사내 AI Workspace·MCP·워크플로우 / 금융 멀티에이전트·평가·권한·감사", "career": "3년 이상(경계)", "empType": "정규직", "region": "서울", "deadline": "상시채용 (`11-17` / `11-20` 게시)", "deadlineIso": null, "stack": "맞음: MCP·skill/hook, Human-in-the-loop, 평가·가드레일, AWS, Airflow / 빠짐: Python·TS·Go 실무, K8s 실무", "tier": "3티어", "prioRaw": "3티어", "note": "AX 결은 최상이나 비-Java 스택 갭", "urls": ["https://zighang.com/recruitment/0d96d7af-9c62-439e-bd57-c26e0e71a551", "https://zighang.com/recruitment/a194a923-13dc-4b7e-af8c-15f1652f10e2"], "status": "미검토"}, {"id": "다음|Daum 금융 개발팀 개발자|https://www.wanted.co.kr/wd/397972", "collected": "2026-12-06", "site": "원티드", "siteGroup": "원티드", "company": "다음", "title": "Daum 금융 개발팀 개발자", "role": "금융 서비스 풀스택 및 AI Agent/RAG 개발", "career": "경력 3~8년", "empType": "정규직", "region": "경기", "deadline": "상시채용", "deadlineIso": null, "stack": "맞음: Java, RDBMS, Redis, Docker, CKA / 빠짐: 프론트엔드, RAG·K8s 실무", "tier": "3티어", "prioRaw": "3티어", "note": "AI Agent·RAG·K8s·프론트 실무 필수로 사이드 경험만으론 장벽 높음", "urls": ["https://www.wanted.co.kr/wd/397972"], "status": "미검토"}, {"id": "스포카|백엔드 프로그래머(3~10년)|https://www.wanted.co.kr/wd/394079", "collected": "2026-12-06", "site": "원티드", "siteGroup": "원티드", "company": "스포카", "title": "백엔드 프로그래머(3~10년)", "role": "키친보드 Kotlin·GraphQL 백엔드 개발", "career": "경력 3~10년", "empType": "정규직", "region": "서울", "deadline": "상시채용", "deadlineIso": null, "stack": "맞음: PostgreSQL, AWS, Terraform, AI프로젝트 / 빠짐: Kotlin(실무), GraphQL", "tier": "3티어", "prioRaw": "3티어", "note": "PG·AWS·AI요건은 맞으나 필수인 Kotlin 실무와 GraphQL 경험 부재가 큼", "urls": ["https://www.wanted.co.kr/wd/394079"], "status": "미검토"}, {"id": "골든플래닛|AI 에이전트 백엔드 개발자|https://www.wanted.co.kr/wd/345428", "collected": "2026-12-06", "site": "원티드", "siteGroup": "원티드", "company": "골든플래닛", "title": "AI 에이전트 백엔드 개발자", "role": "Python 기반 AI 에이전트·RAG 백엔드 개발", "career": "경력 3~10년", "empType": "정규직", "region": "서울", "deadline": "상시채용", "deadlineIso": null, "stack": "맞음: LangGraph·FastAPI(사이드), AWS, DB / 빠짐: Python·Agent·GCP 실무", "tier": "3티어", "prioRaw": "3티어", "note": "LangGraph·FastAPI 사이드 경험은 있으나 Python·Agent·GCP 실무 경력 부족", "urls": ["https://www.wanted.co.kr/wd/345428"], "status": "미검토"}, {"id": "와탭랩스(WhaTapLabs)|Kubernetes 에이전트 개발자 (GPU/AI Observability)|https://www.wanted.co.kr/wd/326613", "collected": "2026-12-06", "site": "원티드", "siteGroup": "원티드", "company": "와탭랩스(WhaTapLabs)", "title": "Kubernetes 에이전트 개발자 (GPU/AI Observability)", "role": "K8s·GPU 메트릭 수집 에이전트 개발", "career": "경력 3~10년", "empType": "정규직", "region": "서울", "deadline": "상시채용", "deadlineIso": null, "stack": "맞음: Java, CKA, AWS자격, Grafana / 빠짐: K8s에이전트, 소켓, GPU모니터링 실무", "tier": "3티어", "prioRaw": "3티어", "note": "Java·CKA·Grafana는 맞으나 시스템 에이전트·소켓·GPU 모니터링 실무 부재", "urls": ["https://www.wanted.co.kr/wd/326613"], "status": "미검토"}, {"id": "드림어스컴퍼니|콘텐츠 플랫폼 백엔드 개발(신입)|https://www.wanted.co.kr/wd/373760", "collected": "2026-12-06", "site": "원티드", "siteGroup": "원티드", "company": "드림어스컴퍼니", "title": "콘텐츠 플랫폼 백엔드 개발(신입)", "role": "미디어 파이프라인·백오피스 신입 백엔드", "career": "신입~1년", "empType": "정규직", "region": "서울", "deadline": "상시채용", "deadlineIso": null, "stack": "맞음: Java, Spring, RDBMS, AWS, 컴공 / 빠짐: 미디어·트랜스코딩 도메인", "tier": "3티어", "prioRaw": "3티어", "note": "스택은 충족하나 신입~1년 트랙으로 3년차 경력 연차와 채용 레벨 불일치", "urls": ["https://www.wanted.co.kr/wd/373760"], "status": "미검토"}, {"id": "다겸|MES 개발자 (Java / javascript)|https://www.wanted.co.kr/wd/401481", "collected": "2026-12-06", "site": "원티드", "siteGroup": "원티드", "company": "다겸", "title": "MES 개발자 (Java / javascript)", "role": "스마트팩토리 MES Java·웹 풀스택 개발", "career": "경력 3~8년", "empType": "정규직", "region": "서울", "deadline": "상시채용", "deadlineIso": null, "stack": "맞음: Java, Spring, REST API, Linux, 외부연동 / 빠짐: JS/CSS웹, MES·설비도메인", "tier": "3티어", "prioRaw": "3티어", "note": "Java·Spring·연동 경험은 맞으나 JS/CSS 웹개발 필수 및 MES·설비 도메인 부재", "urls": ["https://www.wanted.co.kr/wd/401481"], "status": "미검토"}, {"id": "로버스(RoversInc.)|솔루션 개발자 (AI 농업 솔루션·백엔드)|https://www.wanted.co.kr/wd/401250", "collected": "2026-12-06", "site": "원티드", "siteGroup": "원티드", "company": "로버스(RoversInc.)", "title": "솔루션 개발자 (AI 농업 솔루션·백엔드)", "role": "농업 육종 데이터 백엔드 및 LLM 엑셀 해석 기능 개발", "career": "경력무관", "empType": "정규직", "region": "경기", "deadline": "2027-01-30", "deadlineIso": "2027-01-30", "stack": "맞음: 백엔드 API, 배포/장애대응, LLM tool calling(사이드) / 빠짐: ML 라이프사이클 실무, 농업 도메인", "tier": "3티어", "prioRaw": "3티어", "note": "백엔드·LLM 사이드는 맞으나 필수 ML 라이프사이클 실무와 농업 도메인 부재", "urls": ["https://www.wanted.co.kr/wd/401250"], "status": "미검토"}, {"id": "(주)맨파워써치|AIoT 서비스 백앤드 개발자|https://career.rememberapp.co.kr/job/posting/322621", "collected": "2026-12-06", "site": "리멤버", "siteGroup": "리멤버", "company": "(주)맨파워써치", "title": "AIoT 서비스 백앤드 개발자", "role": "AIoT 대용량 시계열 스트리밍 백엔드 개발", "career": "경력 3~10년", "empType": "정규직", "region": "지역 확인필요", "deadline": "채용시 마감", "deadlineIso": null, "stack": "맞음: Java, Spring, JPA, MyBatis, AWS, Docker / 빠짐: MQTT(필수), Kafka 실무, ClickHouse", "tier": "3티어", "prioRaw": "3티어", "note": "Java·AWS는 맞으나 필수 MQTT와 핵심 Kafka·OLAP 실무 부재", "urls": ["https://career.rememberapp.co.kr/job/posting/322621"], "status": "미검토"}, {"id": "에스피코리아|백엔드 개발자 [1-3년]|https://www.jobkorea.co.kr/Recruit/GI_Read/50465603", "collected": "2026-12-06", "site": "잡코리아", "siteGroup": "잡코리아", "company": "에스피코리아", "title": "백엔드 개발자 [1-3년]", "role": "백엔드 개발 및 서버 관리(1~3년)", "career": "경력1년↑", "empType": "정규직", "region": "서울 강서구", "deadline": "~12/31(목)", "deadlineIso": "2026-12-31", "stack": "맞음: HTTP, 서버관리 / 빠짐: 요구 언어·스택 미기재", "tier": "3티어", "prioRaw": "3티어", "note": "1~3년 연차는 맞으나 기술 스택과 구체 업무가 공고에 누락됨", "urls": ["https://www.jobkorea.co.kr/Recruit/GI_Read/50465603"], "status": "미검토"}, {"id": "㈜경포씨엔씨|[시청/27년 1월] 금융사 AI Agent 개발 및 운영|https://www.jobkorea.co.kr/Recruit/GI_Read/50487228", "collected": "2026-12-06", "site": "잡코리아", "siteGroup": "잡코리아", "company": "㈜경포씨엔씨", "title": "[시청/27년 1월] 금융사 AI Agent 개발 및 운영", "role": "금융사 AI Agent 개발 및 운영(상주)", "career": "경력3년↑", "empType": "정규직", "region": "서울 중구", "deadline": "~01/04(월)", "deadlineIso": "2027-01-04", "stack": "맞음: AI Agent(사이드/POC) / 빠짐: AI 실무, 금융 도메인", "tier": "3티어", "prioRaw": "3티어", "note": "AI Agent 경험이 사이드·POC 위주이고 공고 상세 스택 미기재", "urls": ["https://www.jobkorea.co.kr/Recruit/GI_Read/50487228"], "status": "미검토"}, {"id": "㈜베스티아소프트|[10545. JAVA(더존 ERP 인사총무등) 신한DS 사내시스템운영 - SM]|https://www.jobkorea.co.kr/Recruit/GI_Read/50473180", "collected": "2026-12-06", "site": "잡코리아", "siteGroup": "잡코리아", "company": "㈜베스티아소프트", "title": "[10545. JAVA(더존 ERP 인사총무등) 신한DS 사내시스템운영 - SM]", "role": "신한DS 사내시스템(더존 ERP) Java 운영 SM", "career": "경력무관", "empType": "정규직", "region": "서울 중구", "deadline": "~01/02(토)", "deadlineIso": "2027-01-02", "stack": "맞음: Java / 빠짐: 더존 ERP, 인사총무 SM", "tier": "3티어", "prioRaw": "3티어", "note": "Java·경력무관 조건은 맞으나 더존 ERP 인사총무 운영 경험 부재", "urls": ["https://www.jobkorea.co.kr/Recruit/GI_Read/50473180"], "status": "미검토"}, {"id": "카카오페이|서버 개발자 - 데이터 플랫폼|https://careers.kakaopay.com/ko/o/235177", "collected": "2026-11-08", "site": "카카오페이 채용", "siteGroup": "기타", "company": "카카오페이", "title": "서버 개발자 - 데이터 플랫폼", "role": "고성능 데이터 서빙 API, 대용량 처리", "career": "1년 이상 서버 개발, 컴퓨터공학 전공", "empType": "정규직", "region": "판교", "deadline": "채용 시 마감", "deadlineIso": null, "stack": "맞음: Kotlin, Spring Boot, MySQL, Redis / 빠짐: Kafka, MongoDB", "tier": "트랙2 경력", "prioRaw": "트랙2 경력", "note": "핀테크 본체이나 코어(결제·원장) 아님", "urls": ["https://careers.kakaopay.com/ko/o/235177"], "status": "미검토"}, {"id": "토스·토스뱅크·토스증권 등 7개 계열사|서버 개발자 (통합 공고, 20개 포지션. 토스뱅크 Product·Platform·여신·계정계 포함)|https://toss.im/career/job-detail?job_id=4071141003", "collected": "2026-11-08", "site": "토스 채용", "siteGroup": "기타", "company": "토스·토스뱅크·토스증권 등 7개 계열사", "title": "서버 개발자 (통합 공고, 20개 포지션. 토스뱅크 Product·Platform·여신·계정계 포함)", "role": "계열사별 서버 개발", "career": "세부 포지션별 상이(상세 미확인. 리멤버의 토스뱅크 계정계 공고는 경력 무관 표기)", "empType": "정규직", "region": "서울", "deadline": "채용 시 마감", "deadlineIso": null, "stack": "맞음: Kotlin, Java, Spring", "tier": "트랙2 경력, 금융 코어(토스뱅크 계정계·여신)", "prioRaw": "트랙2 경력, 금융 코어(토스뱅크 계정계·여신)", "note": "세부 포지션 요건 확인 필요", "urls": ["https://toss.im/career/job-detail?job_id=4071141003"], "status": "미검토"}, {"id": "에이아이콴텍|로보어드바이저 IRP 시스템 개발|https://www.jobkorea.co.kr/Recruit/GI_Read/50183304", "collected": "2026-11-07", "site": "잡코리아", "siteGroup": "잡코리아", "company": "에이아이콴텍", "title": "로보어드바이저 IRP 시스템 개발", "role": "로보어드바이저 IRP 시스템 풀스택", "career": "3년 이상(경계)", "empType": "정규직(수습 3개월)", "region": "서울 여의도", "deadline": "2026-12-15", "deadlineIso": "2026-12-15", "stack": "맞음: Java, Spring, SQL / 빠짐: React, Vue.js, jQuery", "tier": "트랙2 경력", "prioRaw": "트랙2 경력", "note": "핀테크, 풀스택, 모집 1명에 지원자 25명(11-07)", "urls": ["https://www.jobkorea.co.kr/Recruit/GI_Read/50183304"], "status": "미검토"}];
-    const TODAY_ISO = "2026-12-06";
-    const STORAGE_KEY = "job_dashboard_checked_v1";
+  <!-- Cross-device Sync Modal -->
+  <div id="syncModal" class="hidden fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg max-w-md w-full p-5 flex flex-col gap-4 shadow-xl">
+      <div class="flex items-center justify-between">
+        <h2 class="font-title text-title-md text-light-on-surface flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">cloud_sync</span>
+          <span>폰 ↔ 맥북 실시간 동기화</span>
+        </h2>
+        <button id="closeSyncModal" type="button" class="text-light-on-surface-variant hover:text-light-on-surface">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+      <p class="font-body text-body-sm text-light-on-surface-variant leading-relaxed">
+        <strong>hanbonghun/job-dashboard</strong> 레포 전용 GitHub Fine-grained 토큰(Contents: Read &amp; Write)을 기기별로 한 번만 저장하면, 폰에서 누른 <strong>지원 예정 · 검토 완료</strong>가 집 맥북 대시보드에 바로 동기화됩니다. 토큰은 브라우저 localStorage에만 저장됩니다.
+      </p>
+      <label class="flex flex-col gap-1">
+        <span class="font-label text-label-md text-light-on-surface">GitHub Token (선택)</span>
+        <input id="ghTokenInput" type="password" placeholder="github_pat_..." class="w-full rounded bg-light-surface-container-low border border-light-outline-variant px-3 py-2 text-body-sm text-light-on-surface outline-none focus:border-light-primary" />
+      </label>
+      <div id="syncModalMsg" class="font-label text-label-sm text-light-on-surface-variant"></div>
+      <div class="flex items-center justify-between gap-2 pt-1">
+        <button id="clearTokenBtn" type="button" class="px-3 py-1.5 rounded border border-light-outline-variant text-light-on-surface-variant font-label text-label-md hover:bg-light-surface-container-low">연결 해제</button>
+        <div class="flex items-center gap-2">
+          <button id="pullSyncBtn" type="button" class="px-3 py-1.5 rounded border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low">지금 불러오기</button>
+          <button id="saveTokenBtn" type="button" class="px-4 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-90">저장 및 동기화</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
-    let state = {
-      q: "",
-      sortBy: "tier_deadline",
-      tier: "ALL",
-      site: "ALL",
-      status: "UNREVIEWED",
-      urgentOnly: false,
-      checked: new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"))
-    };
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-light-on-surface text-white font-label text-label-md shadow-lg"></div>
+
+  <script>
+    const RAW_JOBS = [{"id": "SM하이플러스|백엔드 엔지니어 (Back-end Engineer)", "collected": "2026-12-06", "site": "직행(원티드)", "siteGroup": "직행", "company": "SM하이플러스", "title": "백엔드 엔지니어 (Back-end Engineer)", "role": "하이플러스 앱 금융·결제 API, PG·외부 연동, 동시성·멱등성·정산 배치", "career": "2~5년", "empType": "정규직", "region": "서울", "deadline": "2026-12-09 23:59", "deadlineIso": "2026-12-09", "stack": "맞음: Java, Spring Boot, PostgreSQL, AWS, 외부 연동·장애 추적 / 빠짐: Kafka(우대)", "match": ["Java", "Spring Boot", "PostgreSQL", "AWS", "외부 연동·장애 추적"], "gap": ["Kafka(우대)"], "tier": "1티어", "prioRaw": "1티어", "note": "마감 임박(D-3), 2025 AWS 전환 + SM그룹 AX 추진", "urls": ["https://zighang.com/recruitment/addfba17-704f-404d-95ae-b163ae55752b"], "status": "보드 추가", "inBoard": true, "excluded": false}, {"id": "스마일게이트 (캠퍼스 지점)|[AI센터] AI 웹서비스 개발 담당", "collected": "2026-12-06", "site": "직행(사람인)", "siteGroup": "직행", "company": "스마일게이트 (캠퍼스 지점)", "title": "[AI센터] AI 웹서비스 개발 담당", "role": "AX 포털 고도화, AI 활용 웹서비스·플랫폼 설계·개발", "career": "3~15년(경계)", "empType": "정규직", "region": "경기 판교", "deadline": "채용 시 마감 (`12-02` 게시)", "deadlineIso": null, "stack": "맞음: Java, Spring Boot, REST API, DB 설계, AI 프로토타입, K8s·CI/CD(우대) / 빠짐: React·Vue(우대)", "match": ["Java", "Spring Boot", "REST API", "DB 설계", "AI 프로토타입", "K8s·CI"], "gap": ["CD(우대) / 빠짐: React·Vue(우대)"], "tier": "1티어", "prioRaw": "1티어", "note": "대기업 AI센터(지점 분류로 중소 탭 노출), 경력기술서·포폴 제출", "urls": ["https://zighang.com/recruitment/71233e53-2142-42c7-99e3-4fa74192d5bc"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "삼일회계법인|Backend Engineer (AI-Native Application & Platform)", "collected": "2026-12-06", "site": "직행(인크루트)", "siteGroup": "직행", "company": "삼일회계법인", "title": "Backend Engineer (AI-Native Application & Platform)", "role": "AI Agent·MCP·Human-in-the-loop·RAG·응답 평가·가드레일·외부 연동 백엔드", "career": "경력무관", "empType": "정규직", "region": "서울", "deadline": "채용 시 마감 (`11-17` 게시)", "deadlineIso": null, "stack": "맞음: Java(필수 언어 택1), RDBMS·트랜잭션·비동기, Docker, Claude Code 검증, Agent·RAG·평가 / 빠짐: FastAPI·NestJS 실무", "match": ["Java(필수 언어 택1)", "RDBMS·트랜잭션·비동기", "Docker", "Claude Code 검증", "Agent·RAG·평가"], "gap": ["FastAPI·NestJS 실무"], "tier": "1티어", "prioRaw": "1티어", "note": "AX+백엔드 교집합 최상, 경력무관", "urls": ["https://zighang.com/recruitment/c69701a3-bd9c-4ec9-9a9b-f05bd1832002"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "CJ대한통운|더운반 백엔드 개발 경력사원", "collected": "2026-12-06", "site": "직행(캐치)", "siteGroup": "직행", "company": "CJ대한통운", "title": "더운반 백엔드 개발 경력사원", "role": "화물 운송·배차·정산 플랫폼 백엔드, 로그·데이터 장애 추적, AI 코딩 자동화", "career": "3년 이상(경계)", "empType": "정규직", "region": "서울", "deadline": "채용 시 마감 (`11-24` 게시)", "deadlineIso": null, "stack": "맞음: Java 21, Spring Boot 3.x, JPA, PostgreSQL, Redis, AWS, Docker, AI 코딩 에이전트 / 빠짐: RabbitMQ·K8s·Spring Batch 실무", "match": ["Java 21", "Spring Boot 3.x", "JPA", "PostgreSQL", "Redis", "AWS", "Docker", "AI 코딩 에이전트"], "gap": ["RabbitMQ·K8s·Spring Batch 실무"], "tier": "1티어", "prioRaw": "1티어", "note": "대기업 물류 플랫폼, 미니쉬 스택과 거의 일치", "urls": ["https://zighang.com/recruitment/c5ba8f7d-f3c3-4897-9c93-ce0626a769f6"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "메디팔|제품본부 Engineer", "collected": "2026-12-06", "site": "직행(원티드)", "siteGroup": "직행", "company": "메디팔", "title": "제품본부 Engineer", "role": "애프터닥·메디팔 AI(병원 예약·메시징·AI 상담) 백엔드·인프라·운영", "career": "3~11년(언어 무관, 경계)", "empType": "정규직", "region": "서울 선릉", "deadline": "상시채용 (`11-24` 게시)", "deadlineIso": null, "stack": "맞음: DB·비동기·동시성·중복·재시도, 외부 연동, IaC·모니터링, AI 코딩 검증 / 빠짐: Node.js·TS(우대 1순위), 음성인식", "match": ["DB·비동기·동시성·중복·재시도", "외부 연동", "IaC·모니터링", "AI 코딩 검증"], "gap": ["Node.js·TS(우대 1순위)", "음성인식"], "tier": "1티어", "prioRaw": "1티어", "note": "2026 3분기 연속 흑자·1,000처, 전면 출근·고강도. 리서치 완료", "urls": ["https://zighang.com/recruitment/9ca1827e-773b-4647-8c3a-6cdc40f50a6c"], "status": "보드 추가", "inBoard": true, "excluded": false}, {"id": "NHN|AI 서비스 개발 / AI전환백엔드개발", "collected": "2026-12-06", "site": "직행", "siteGroup": "직행", "company": "NHN", "title": "AI 서비스 개발 / AI전환백엔드개발", "role": "사내 AI 협업툴 VectorDB·RAG·LLM 서비스 / Enterprise AX 플랫폼 백엔드", "career": "3년 이상 / 경력무관", "empType": "정규직", "region": "경기 판교", "deadline": "상시채용 (`10-08` / `09-30` 게시)", "deadlineIso": null, "stack": "맞음: Java, Spring, RDBMS, REST API, CI/CD, Claude Code, RAG·Agent 사이드 / 빠짐: 대규모 검색·vLLM 실무", "match": ["Java", "Spring", "RDBMS", "REST API", "CI"], "gap": ["CD", "Claude Code", "RAG·Agent 사이드 / 빠짐: 대규모 검색·vLLM 실무"], "tier": "1티어", "prioRaw": "1티어", "note": "T인터뷰 라이브 코딩(AI전환은 Claude Code 활용), 중복 지원 확인 필요", "urls": ["https://zighang.com/recruitment/211161d1-07a4-4312-83fe-0a483285f480", "https://zighang.com/recruitment/48d7c984-c6c6-47d2-93bb-c970694c9c0c"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "에스지아이시스템|서버/백엔드 개발자 (Java/Spring, NCP, AI Agent 활용)", "collected": "2026-12-06", "site": "직행(사람인)", "siteGroup": "직행", "company": "에스지아이시스템", "title": "서버/백엔드 개발자 (Java/Spring, NCP, AI Agent 활용)", "role": "공통 서비스 개발, NCP 운영, 장애 대응, 외부 연동 정합성", "career": "3년 이상(경계)", "empType": "정규직", "region": "서울", "deadline": "2027-01-09 23:59 (`12-03` 재게시)", "deadlineIso": "2027-01-09", "stack": "맞음: Java, Spring, AWS, AI Agent 활용·한계, 외부 연동 중복·누락·재처리 / 빠짐: NCP 실무", "match": ["Java", "Spring", "AWS", "AI Agent 활용·한계", "외부 연동 중복·누락·재처리"], "gap": ["NCP 실무"], "tier": "1티어", "prioRaw": "1티어", "note": "기존 보드 검토 공고 연장·재게시, 회사 안정성 확인 필요", "urls": ["https://zighang.com/recruitment/feb465d8-f450-419b-bb5c-6ce1f7d4e436"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "콜러베이트(넷킬러)|Java 웹 개발자 (GCP / AI 도구 실무 활용)", "collected": "2026-12-06", "site": "직행(사람인)", "siteGroup": "직행", "company": "콜러베이트(넷킬러)", "title": "Java 웹 개발자 (GCP / AI 도구 실무 활용)", "role": "Collavate 글로벌 문서관리 SaaS, MCP·AI 에이전트 연동, 장애 대응", "career": "2년 이상", "empType": "정규직", "region": "경기", "deadline": "상시채용 (`12-05` 게시)", "deadlineIso": null, "stack": "맞음: Java, MySQL, Redis, AWS 운영(우대), Claude Code·Gemini CLI, 장애 분석 / 빠짐: GCP 실무(학습 가능 명시)", "match": ["Java", "MySQL", "Redis", "AWS 운영(우대)", "Claude Code·Gemini CLI", "장애 분석"], "gap": ["GCP 실무(학습 가능 명시)"], "tier": "1티어", "prioRaw": "1티어", "note": "동일 제품 공고 2건 중 택1 지원", "urls": ["https://zighang.com/recruitment/4809c4c2-4873-43bc-be2a-ad5742de87dd", "https://zighang.com/recruitment/63714b36-a0cb-4274-99be-086320af3d1b"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "만나컴퍼니|커머스 백엔드 개발자 (Spring Boot, 2~4년)", "collected": "2026-12-06", "site": "직행(원티드)", "siteGroup": "직행", "company": "만나컴퍼니", "title": "커머스 백엔드 개발자 (Spring Boot, 2~4년)", "role": "Kfriday 주문·결제·취소·포인트, OIDC·웹훅, AWS 배포·모니터링, 운영 도구", "career": "2~4년", "empType": "정규직", "region": "서울", "deadline": "상시채용 (`10-26` 게시)", "deadlineIso": null, "stack": "맞음: Java, Spring Boot, Security, RDB 동시성, AWS, 테스트, 코드 리뷰 / 빠짐: 영어(우대)", "match": ["Java", "Spring Boot", "Security", "RDB 동시성", "AWS", "테스트", "코드 리뷰"], "gap": ["영어(우대)"], "tier": "1티어", "prioRaw": "1티어", "note": "연차 구간·스택·업무 100% 일치, 합격보상 50만 원", "urls": ["https://zighang.com/recruitment/6703bc48-ddde-4640-a9b3-f8d7bd6b31d2"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "크레버스|AX Planning Team 백엔드엔지니어", "collected": "2026-12-06", "site": "직행(사람인)", "siteGroup": "직행", "company": "크레버스", "title": "AX Planning Team 백엔드엔지니어", "role": "학원 상담·운영 관리 B2B 서비스, AX 기반 업무 자동화", "career": "3~10년(경계)", "empType": "정규직", "region": "서울", "deadline": "2026-12-10 23:59 (`12-03` 게시)", "deadlineIso": "2026-12-10", "stack": "맞음: Java(또는 Kotlin), Spring, RDBMS, JPA, 클라우드, AI 도구 실무 / 빠짐: Kotlin 실무 비중", "match": ["Java(또는 Kotlin)", "Spring", "RDBMS", "JPA", "클라우드", "AI 도구 실무"], "gap": ["Kotlin 실무 비중"], "tier": "1티어", "prioRaw": "1티어", "note": "코스닥 상장사, 마감 임박(D-4)", "urls": ["https://zighang.com/recruitment/dab09172-470d-41ca-9816-891dcee68d34"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "인젠트|JAVA개발자(연계개발)", "collected": "2026-12-06", "site": "직행(점핏)", "siteGroup": "직행", "company": "인젠트", "title": "JAVA개발자(연계개발)", "role": "INZENT MCI 백엔드, MCP 등 AI 대응 기능, 대외 기관 연계 명세 구현", "career": "3~15년(경계)", "empType": "정규직", "region": "서울", "deadline": "2026-12-23 08:59 (`11-24` 게시)", "deadlineIso": "2026-12-23", "stack": "맞음: Java, Spring, Hibernate, 대외 연계, CI/CD·테스트, 오픈소스 기여(우대) / 빠짐: POSIX 소켓", "match": ["Java", "Spring", "Hibernate", "대외 연계", "CI"], "gap": ["CD·테스트", "오픈소스 기여(우대) / 빠짐: POSIX 소켓"], "tier": "1티어", "prioRaw": "1티어", "note": "금융 연계 솔루션 강소기업", "urls": ["https://zighang.com/recruitment/129aefee-e7bc-46a0-8f3c-98b8fc99d4fc"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "에버엑스|[개발팀] Backend Engineer", "collected": "2026-12-06", "site": "원티드", "siteGroup": "원티드", "company": "에버엑스", "title": "[개발팀] Backend Engineer", "role": "헬스케어 Java/Spring 백엔드 및 AWS 운영", "career": "경력 1년 이상", "empType": "정규직", "region": "서울", "deadline": "상시채용", "deadlineIso": null, "stack": "맞음: Java, Spring, AWS, 모니터링, 의료연동 / 빠짐: Kotlin(사이드), MLOps", "match": ["Java", "Spring", "AWS", "모니터링", "의료연동"], "gap": ["Kotlin(사이드)", "MLOps"], "tier": "1티어", "prioRaw": "1티어", "note": "Spring·AWS·장애대응 실무 일치, 의료EMR 연동·AI한계 경험까지 우대 부합", "urls": ["https://www.wanted.co.kr/wd/375375"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "스파크펫|[Knollo] 백엔드 개발자 (Java/Spring)", "collected": "2026-12-06", "site": "원티드", "siteGroup": "원티드", "company": "스파크펫", "title": "[Knollo] 백엔드 개발자 (Java/Spring)", "role": "반려동물 커머스 Java/Spring 백엔드 개발", "career": "경력 3~7년", "empType": "정규직", "region": "서울", "deadline": "2026-12-31", "deadlineIso": "2026-12-31", "stack": "맞음: Java, Spring, JPA, MyBatis, AWS, CI/CD / 빠짐: React, GA4", "match": ["Java", "Spring", "JPA", "MyBatis", "AWS", "CI"], "gap": ["CD / 빠짐: React", "GA4"], "tier": "1티어", "prioRaw": "1티어", "note": "Spring·JPA/MyBatis·AWS·쿠폰/포인트·AI활용까지 핵심 요건 전반 일치", "urls": ["https://www.wanted.co.kr/wd/398521"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "에프디|커머스 백엔드 개발자 (Spring Boot, 2~4년)", "collected": "2026-12-06", "site": "원티드", "siteGroup": "원티드", "company": "에프디", "title": "커머스 백엔드 개발자 (Spring Boot, 2~4년)", "role": "커머스(주문·포인트) Spring Boot 백엔드", "career": "경력 2~4년", "empType": "정규직", "region": "서울", "deadline": "상시채용", "deadlineIso": null, "stack": "맞음: Java, Spring, AWS ECS, SQS, 동시성, 테스트 / 빠짐: OIDC, 헥사고날(실무)", "match": ["Java", "Spring", "AWS ECS", "SQS", "동시성", "테스트"], "gap": ["OIDC", "헥사고날(실무)"], "tier": "1티어", "prioRaw": "1티어", "note": "2~4년 경력·Spring·ECS·SQS·동시성·포인트·외부연동 실무와 핵심 요건 매우 일치", "urls": ["https://www.wanted.co.kr/wd/394480"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "브이디크럭스|JAVA 백엔드 개발자(3년-5년)", "collected": "2026-12-06", "site": "원티드", "siteGroup": "원티드", "company": "브이디크럭스", "title": "JAVA 백엔드 개발자(3년-5년)", "role": "POS·키오스크·매장관리 Java 백엔드 개발", "career": "경력 3~5년", "empType": "정규직", "region": "서울", "deadline": "상시채용", "deadlineIso": null, "stack": "맞음: Java, Spring, JPA, MySQL, AWS, Terraform, 자격증 / 빠짐: Socket실무", "match": ["Java", "Spring", "JPA", "MySQL", "AWS", "Terraform", "자격증"], "gap": ["Socket실무"], "tier": "1티어", "prioRaw": "1티어", "note": "Spring·JPA·AWS·Terraform·자격증 등 필수·우대 요건 전반 일치", "urls": ["https://www.wanted.co.kr/wd/357124"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "뮤즈라이브(Muzlive)|백엔드 엔지니어(Java/Spring)", "collected": "2026-12-06", "site": "원티드", "siteGroup": "원티드", "company": "뮤즈라이브(Muzlive)", "title": "백엔드 엔지니어(Java/Spring)", "role": "KiT Album Java/Spring 백엔드 개발·운영", "career": "경력 2~7년", "empType": "정규직", "region": "서울", "deadline": "상시채용", "deadlineIso": null, "stack": "맞음: Java, Spring Boot, MySQL, Redis, AWS, Git / 빠짐: 대용량트래픽 실무", "match": ["Java", "Spring Boot", "MySQL", "Redis", "AWS", "Git"], "gap": ["대용량트래픽 실무"], "tier": "1티어", "prioRaw": "1티어", "note": "경력2~7년·Spring Boot·MySQL·Redis·AWS 주력 스택 실무 100% 일치", "urls": ["https://www.wanted.co.kr/wd/37473"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "휴머스온|솔루션 개발자(Backend)", "collected": "2026-12-06", "site": "원티드", "siteGroup": "원티드", "company": "휴머스온", "title": "솔루션 개발자(Backend)", "role": "대용량 메시징·외부연동 Java 백엔드 솔루션 개발", "career": "경력 3~10년", "empType": "정규직", "region": "서울", "deadline": "상시채용", "deadlineIso": null, "stack": "맞음: Java, Spring Boot, MySQL/PostgreSQL, AWS, SQS / 빠짐: Oracle, ActiveMQ, Spring Batch", "match": ["Java", "Spring Boot", "MySQL"], "gap": ["PostgreSQL", "AWS", "SQS / 빠짐: Oracle", "ActiveMQ", "Spring Batch"], "tier": "1티어", "prioRaw": "1티어", "note": "Java/Spring·외부연동·알림·SQS 실무 부합, 대용량/PL은 보완 필요", "urls": ["https://www.wanted.co.kr/wd/390716"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "더즌(dozn)|개발본부 백엔드 개발자", "collected": "2026-12-06", "site": "원티드", "siteGroup": "원티드", "company": "더즌(dozn)", "title": "개발본부 백엔드 개발자", "role": "펌뱅킹·가상계좌·금융기관 연동 및 어드민·배치 백엔드 개발", "career": "경력 1~5년", "empType": "정규직", "region": "서울", "deadline": "2026-12-31", "deadlineIso": "2026-12-31", "stack": "맞음: Java, Spring, MyBatis, SQL, Git / 빠짐: 펌뱅킹/PG, Oracle, Spring Batch, ELK", "match": ["Java", "Spring", "MyBatis", "SQL", "Git"], "gap": ["펌뱅킹/PG", "Oracle", "Spring Batch", "ELK"], "tier": "1티어", "prioRaw": "1티어", "note": "경력·Java/Spring/MyBatis·외부연동·배치 실무가 핵심 업무와 직결", "urls": ["https://www.wanted.co.kr/wd/392217"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "더스윙|백엔드 개발자", "collected": "2026-12-06", "site": "원티드", "siteGroup": "원티드", "company": "더스윙", "title": "백엔드 개발자", "role": "모빌리티·구독·IoT Kotlin/Spring 백엔드 개발", "career": "경력 3년 이상", "empType": "정규직", "region": "서울", "deadline": "2026-12-31", "deadlineIso": "2026-12-31", "stack": "맞음: Spring, RDBMS, Redis, AWS, Kotlin(사이드) / 빠짐: Kotlin/Kafka 실무, IoT/실시간 위치", "match": ["Spring", "RDBMS", "Redis", "AWS", "Kotlin(사이드)"], "gap": ["Kotlin/Kafka 실무", "IoT/실시간 위치"], "tier": "1티어", "prioRaw": "1티어", "note": "Kotlin 전환 허용, Spring·AWS·복잡 도메인·AI 업무 적용 강점 부합", "urls": ["https://www.wanted.co.kr/wd/399664"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "(주)아이지에이웍스|백엔드 엔지니어 (SCI 플랫폼)", "collected": "2026-12-06", "site": "리멤버", "siteGroup": "리멤버", "company": "(주)아이지에이웍스", "title": "백엔드 엔지니어 (SCI 플랫폼)", "role": "데이터·AI 기반 SCI 플랫폼 백엔드 개발", "career": "경력 3~10년", "empType": "정규직", "region": "지역 확인필요", "deadline": "채용시 마감", "deadlineIso": null, "stack": "맞음: Java, Spring Boot, AWS(ECS·Lambda·SQS), Docker / 빠짐: Kotlin 실무, Athena·Kinesis", "match": ["Java", "Spring Boot", "AWS(ECS·Lambda·SQS)", "Docker"], "gap": ["Kotlin 실무", "Athena·Kinesis"], "tier": "1티어", "prioRaw": "1티어", "note": "Java·Spring·AWS(ECS·SQS·Lambda) 실무와 자격요건이 강하게 일치", "urls": ["https://career.rememberapp.co.kr/job/posting/357492"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "마카롱팩토리(마이클)|백엔드 엔지니어 - 서비스 개발 (2년 이상)", "collected": "2026-12-06", "site": "직행(리멤버)", "siteGroup": "직행", "company": "마카롱팩토리(마이클)", "title": "백엔드 엔지니어 - 서비스 개발 (2년 이상)", "role": "차량 정비 예약·커머스·정산 백엔드, 장애 분석, n8n·Slack·AI 스킬 운영 자동화", "career": "2~5년", "empType": "정규직", "region": "경기", "deadline": "채용 시 마감 (`12-01` 게시)", "deadlineIso": null, "stack": "맞음: Spring Boot, JPA, SQL, n8n, Slack 봇, Claude Code 스킬 / 빠짐: Kotlin 실무(필수 기재)", "match": ["Spring Boot", "JPA", "SQL", "n8n", "Slack 봇", "Claude Code 스킬"], "gap": ["Kotlin 실무(필수 기재)"], "tier": "2티어", "prioRaw": "2티어", "note": "업무 일치도 최상, 1차 AI Live Test", "urls": ["https://zighang.com/recruitment/f1103d21-90c0-4c74-bdab-71b2c4221e36"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "제이케이서치 (헤드헌팅, 와디즈 추정)|[이커머스/핀테크 중견기업] Java 백엔드 개발자", "collected": "2026-12-06", "site": "직행(사람인)", "siteGroup": "직행", "company": "제이케이서치 (헤드헌팅, 와디즈 추정)", "title": "[이커머스/핀테크 중견기업] Java 백엔드 개발자", "role": "회원·로그인·인증(OAuth2/OIDC)·권한 도메인 백엔드", "career": "3~12년(경계)", "empType": "정규직", "region": "경기 판교", "deadline": "2026-12-11 23:59 (`11-28` 게시)", "deadlineIso": "2026-12-11", "stack": "맞음: Java, Spring Boot, MySQL, REST API, 테스트, AWS, AI 도구 / 빠짐: GraphDB", "match": ["Java", "Spring Boot", "MySQL", "REST API", "테스트", "AWS", "AI 도구"], "gap": ["GraphDB"], "tier": "2티어", "prioRaw": "2티어", "note": "\"서포터·메이커\" 표현상 와디즈 추정, 마감 임박(D-5)", "urls": ["https://zighang.com/recruitment/960cc91f-56ac-431a-9f19-1d4e05d501ee"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "힐링페이퍼(강남언니)|[병원 운영 솔루션] 백엔드 개발자 (B2B SaaS)", "collected": "2026-12-06", "site": "직행", "siteGroup": "직행", "company": "힐링페이퍼(강남언니)", "title": "[병원 운영 솔루션] 백엔드 개발자 (B2B SaaS)", "role": "미용 의료 병원 운영 B2B SaaS 설계·개발", "career": "2년 이상", "empType": "정규직", "region": "서울", "deadline": "상시채용 (`08-25` 게시)", "deadlineIso": null, "stack": "맞음: Java, Spring Boot, AWS, 테스트, AI Native / 빠짐: K8s·MSA·CQRS·MongoDB 실무", "match": ["Java", "Spring Boot", "AWS", "테스트", "AI Native"], "gap": ["K8s·MSA·CQRS·MongoDB 실무"], "tier": "2티어", "prioRaw": "2티어", "note": "미니쉬와 미용의료 병원 도메인 직결, 면접 허들 높음(코드리뷰·바레이저)", "urls": ["https://zighang.com/recruitment/a1e5e28a-0ac5-4689-88e6-c8946453edc8"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "엑셈|Java 개발자 (1년 이상)", "collected": "2026-12-06", "site": "직행(잡코리아)", "siteGroup": "직행", "company": "엑셈", "title": "Java 개발자 (1년 이상)", "role": "시스템 SW·APM 백엔드 API, 대용량 성능 데이터 파이프라인", "career": "2년 이상", "empType": "정규직", "region": "서울", "deadline": "상시채용 (`11-21` 게시)", "deadlineIso": null, "stack": "맞음: Java, Spring, RDBMS, Redis, AI 도구 생산성 / 빠짐: Netty·Kafka 실무", "match": ["Java", "Spring", "RDBMS", "Redis", "AI 도구 생산성"], "gap": ["Netty·Kafka 실무"], "tier": "2티어", "prioRaw": "2티어", "note": "코스닥 상장 APM 1위, 과제 테스트 있음", "urls": ["https://zighang.com/recruitment/d82d6434-f7c2-4dee-8ae9-453911db90c8"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "커리어커넥트 (헤드헌팅)|대형저축은행 IT이노베이션테크팀원", "collected": "2026-12-06", "site": "직행(사람인)", "siteGroup": "직행", "company": "커리어커넥트 (헤드헌팅)", "title": "대형저축은행 IT이노베이션테크팀원", "role": "계정계 제휴·대외업무 개발, AI 서비스 중계 AP 서버", "career": "2년 이상", "empType": "정규직", "region": "서울", "deadline": "2026-12-14 23:59 (`11-30` 게시)", "deadlineIso": "2026-12-14", "stack": "맞음: Java, Spring, REST API, 대외기관 연계 / 빠짐: LiteLLM·vLLM 운영", "match": ["Java", "Spring", "REST API", "대외기관 연계"], "gap": ["LiteLLM·vLLM 운영"], "tier": "2티어", "prioRaw": "2티어", "note": "금융권 정규직 + Java + AI 중계서버, 워드 자유 양식", "urls": ["https://zighang.com/recruitment/a58bd3ab-f55b-469a-9aa8-3512fbcdbf0a"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "빅케어|백엔드 (Backend) 개발자", "collected": "2026-12-06", "site": "직행(원티드)", "siteGroup": "직행", "company": "빅케어", "title": "백엔드 (Backend) 개발자", "role": "디지털 헬스케어 검진관리 앱·웹 백엔드 운영·API 개발", "career": "3년 이하", "empType": "정규직", "region": "서울", "deadline": "2026-12-31 23:59 (`12-02` 게시)", "deadlineIso": "2026-12-31", "stack": "맞음: Java, Spring Boot, JPA, REST API, AWS / 빠짐: 없음", "match": ["Java", "Spring Boot", "JPA", "REST API", "AWS"], "gap": [], "tier": "2티어", "prioRaw": "2티어", "note": "3년 이하 구간, 원티드 연봉 상위 6~10%·합격보상 50만 원", "urls": ["https://zighang.com/recruitment/a91065f4-70ea-4d0c-871b-b0226e14dd33"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "고위드|Backend Engineer (3년 이상)", "collected": "2026-12-06", "site": "직행(리멤버)", "siteGroup": "직행", "company": "고위드", "title": "Backend Engineer (3년 이상)", "role": "SaaS 지출최적화·IT기기 구독 백엔드, 외부 SaaS 연동·정합성", "career": "3~10년(경계)", "empType": "정규직", "region": "서울", "deadline": "채용 시 마감 (`09-16` 게시)", "deadlineIso": null, "stack": "맞음: Java, Spring Boot 3, JPA, RDB, 외부 연동, AI 코드 검증 / 빠짐: K8s·Kafka·GCP 실무", "match": ["Java", "Spring Boot 3", "JPA", "RDB", "외부 연동", "AI 코드 검증"], "gap": ["K8s·Kafka·GCP 실무"], "tier": "2티어", "prioRaw": "2티어", "note": "외부 연동·정합성 중심, 9월 게시 상시", "urls": ["https://zighang.com/recruitment/82210d23-2c51-49aa-baf0-1cdf94e087c8"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "뤼튼테크놀로지스|Backend Engineer (Platform팀) / AX Backend Engineer (Java)", "collected": "2026-12-06", "site": "직행(원티드)", "siteGroup": "직행", "company": "뤼튼테크놀로지스", "title": "Backend Engineer (Platform팀) / AX Backend Engineer (Java)", "role": "공통 백엔드·장애 감지·자동화 / 클라이언트 에이전틱 AI 플랫폼", "career": "3년 이상(경계)", "empType": "정규직", "region": "서울", "deadline": "상시채용 (`11-28` / `02-14` 게시)", "deadlineIso": null, "stack": "맞음: Java, Spring Boot, RDB, Redis, AWS, 모니터링, AI 검증 / 빠짐: Kafka 실무(Platform 필수)", "match": ["Java", "Spring Boot", "RDB", "Redis", "AWS", "모니터링", "AI 검증"], "gap": ["Kafka 실무(Platform 필수)"], "tier": "2티어", "prioRaw": "2티어", "note": "AX Backend(Java)는 2월 게시라 오픈 확인 필요, 실시간 코테", "urls": ["https://zighang.com/recruitment/42d45663-bce3-4036-a18f-7053845b83cf", "https://zighang.com/recruitment/2967ef39-433e-4628-8f86-ce3246ea6eb4"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "터보소프트|Product Software Engineer (Java 중심, 바이오의료)", "collected": "2026-12-06", "site": "직행(잡코리아)", "siteGroup": "직행", "company": "터보소프트", "title": "Product Software Engineer (Java 중심, 바이오의료)", "role": "요구사항·도메인 모델링, 권한·승인·감사·알림, AI API 연동(폴백·비용)", "career": "경력무관", "empType": "정규직", "region": "충북", "deadline": "2026-12-15 23:59 (`12-01` 게시)", "deadlineIso": "2026-12-15", "stack": "맞음: Java, Spring Boot, JPA, MyBatis, PostgreSQL, Docker, Observability, AI 연동 / 빠짐: eGov, React/Vue", "match": ["Java", "Spring Boot", "JPA", "MyBatis", "PostgreSQL", "Docker", "Observability", "AI 연동"], "gap": ["eGov", "React/Vue"], "tier": "2티어", "prioRaw": "2티어", "note": "충북 근무, 요구 역량 전반이 실무·사이드와 매우 일치", "urls": ["https://zighang.com/recruitment/acf092ed-f5b2-45b3-bae7-d6d55e79e898"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "블룸에이아이|콜브릿지(상담콜) 백엔드 개발자 (2~7년)", "collected": "2026-12-06", "site": "직행(잡코리아)", "siteGroup": "직행", "company": "블룸에이아이", "title": "콜브릿지(상담콜) 백엔드 개발자 (2~7년)", "role": "Callbridge AI Agent 콜봇 백엔드", "career": "2년 이상", "empType": "정규직", "region": "서울", "deadline": "2026-12-13 23:59 (`10-15` 게시)", "deadlineIso": "2026-12-13", "stack": "맞음: Code Agent, Java, Spring Boot, MySQL 트랜잭션·Lock, Docker, Jenkins / 빠짐: PHP 혼용 여부", "match": ["Code Agent", "Java", "Spring Boot", "MySQL 트랜잭션·Lock", "Docker", "Jenkins"], "gap": ["PHP 혼용 여부"], "tier": "2티어", "prioRaw": "2티어", "note": "AI 콜봇 백엔드, PHP 비중 확인 필요", "urls": ["https://zighang.com/recruitment/7d9a2bae-c2ea-4da9-9062-9ee0919893d7"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "AJ네트웍스|Backend Engineer Jr.", "collected": "2026-12-06", "site": "직행(캐치)", "siteGroup": "직행", "company": "AJ네트웍스", "title": "Backend Engineer Jr.", "role": "B2C·B2B API, 기간계 전환, 장애 1차 대응", "career": "1~4년", "empType": "정규직", "region": "서울", "deadline": "채용 시 마감 (`10-24` 게시)", "deadlineIso": null, "stack": "맞음: Java, Spring Boot, JPA·MyBatis, PostgreSQL, Redis, SQLD·오픈소스(우대) / 빠짐: Kafka·Oracle 실무", "match": ["Java", "Spring Boot", "JPA·MyBatis", "PostgreSQL", "Redis", "SQLD·오픈소스(우대)"], "gap": ["Kafka·Oracle 실무"], "tier": "2티어", "prioRaw": "2티어", "note": "기존 지원한 SK렌터카 Jr.와 공고 문구 유사(동일 포지션 여부 확인 필요)", "urls": ["https://zighang.com/recruitment/8c4d5978-5be7-44cc-a499-7f6f0ed4249d"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "페이타랩(패스오더)|Backend Developer(Kotlin, Spring, MSA)", "collected": "2026-12-06", "site": "원티드", "siteGroup": "원티드", "company": "페이타랩(패스오더)", "title": "Backend Developer(Kotlin, Spring, MSA)", "role": "패스오더 주문·결제 도메인 백엔드 개발", "career": "신입~10년", "empType": "정규직", "region": "서울", "deadline": "상시채용", "deadlineIso": null, "stack": "맞음: Java, Spring, PostgreSQL, AWS, AI도구 / 빠짐: Kotlin·MSA·DDD(실무)", "match": ["Java", "Spring", "PostgreSQL", "AWS", "AI도구"], "gap": ["Kotlin·MSA·DDD(실무)"], "tier": "2티어", "prioRaw": "2티어", "note": "Java·PG·AWS·AI활용 강점이나 Kotlin·MSA·DDD 실무 경험 부족", "urls": ["https://www.wanted.co.kr/wd/325718"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "에스케이그룹 (SK)|[SK inc.(AX)] AI 기반 차세대 통신 BSS/OSS(NOVA) 응용개발 분야 전문가", "collected": "2026-12-06", "site": "원티드", "siteGroup": "원티드", "company": "에스케이그룹 (SK)", "title": "[SK inc.(AX)] AI 기반 차세대 통신 BSS/OSS(NOVA) 응용개발 분야 전문가", "role": "AI 활용 통신 차세대 BSS/OSS Java 응용개발", "career": "경력 3년 이상", "empType": "정규직", "region": "서울", "deadline": "2026-12-25", "deadlineIso": "2026-12-25", "stack": "맞음: Java, Spring, SQL, 외부연계, AI도구, AWS / 빠짐: 통신BSS/OSS, 대형SI", "match": ["Java", "Spring", "SQL", "외부연계", "AI도구", "AWS"], "gap": ["통신BSS/OSS", "대형SI"], "tier": "2티어", "prioRaw": "2티어", "note": "Java·Spring·SQL·AI활용·연계 실무 부합하나 통신 도메인·대형 SI 경험 부재", "urls": ["https://www.wanted.co.kr/wd/396834"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "휴머스온|서비스 운영/개발자(Backend)", "collected": "2026-12-06", "site": "원티드", "siteGroup": "원티드", "company": "휴머스온", "title": "서비스 운영/개발자(Backend)", "role": "다채널 메시징 Java/Spring 백엔드 개발·운영", "career": "경력 2~10년", "empType": "정규직", "region": "서울", "deadline": "상시채용", "deadlineIso": null, "stack": "맞음: Java, Spring, JPA, MyBatis, Redis, Jenkins, Grafana / 빠짐: Kafka(실무), Netty", "match": ["Java", "Spring", "JPA", "MyBatis", "Redis", "Jenkins", "Grafana"], "gap": ["Kafka(실무)", "Netty"], "tier": "2티어", "prioRaw": "2티어", "note": "Spring·JPA/MyBatis·Redis·알림·운영 실무 부합, Kafka실무·Netty는 부족", "urls": ["https://www.wanted.co.kr/wd/395027"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "빗썸|Backend 개발자 (3년 이상)", "collected": "2026-12-06", "site": "원티드", "siteGroup": "원티드", "company": "빗썸", "title": "Backend 개발자 (3년 이상)", "role": "가상자산 거래소 Java/Spring 백엔드 개발", "career": "경력 3~18년", "empType": "정규직", "region": "서울", "deadline": "상시채용", "deadlineIso": null, "stack": "맞음: Java, Spring, JPA, QueryDSL, Redis, AWS, 정합성 / 빠짐: 거래소도메인, 대용량실무", "match": ["Java", "Spring", "JPA", "QueryDSL", "Redis", "AWS", "정합성"], "gap": ["거래소도메인", "대용량실무"], "tier": "2티어", "prioRaw": "2티어", "note": "필수 스택·정합성 실무는 모두 일치하나 거래소 도메인·대용량 트래픽 실무 부재", "urls": ["https://www.wanted.co.kr/wd/373382"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "샘표식품|대외 웹채널 클라우드 플랫폼 운영·개발 리드 (경영혁신본부)", "collected": "2026-12-06", "site": "원티드", "siteGroup": "원티드", "company": "샘표식품", "title": "대외 웹채널 클라우드 플랫폼 운영·개발 리드 (경영혁신본부)", "role": "대외 웹 클라우드 운영·외주관리 리드", "career": "경력 3~15년", "empType": "정규직", "region": "서울", "deadline": "상시채용", "deadlineIso": null, "stack": "맞음: Java, AWS, Terraform, CI/CD, 모니터링 / 빠짐: 외주관리(RFP/SLA), 리드경험", "match": ["Java", "AWS", "Terraform", "CI"], "gap": ["CD", "모니터링 / 빠짐: 외주관리(RFP/SLA)", "리드경험"], "tier": "2티어", "prioRaw": "2티어", "note": "Java·AWS·모니터링은 맞으나 리드 및 외주관리(RFP/SLA) 경험 부족", "urls": ["https://www.wanted.co.kr/wd/311709"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "드림어스컴퍼니|콘텐츠 플랫폼 백엔드 개발(3년 이상)", "collected": "2026-12-06", "site": "원티드", "siteGroup": "원티드", "company": "드림어스컴퍼니", "title": "콘텐츠 플랫폼 백엔드 개발(3년 이상)", "role": "미디어 입수·트랜스코딩·스트리밍 백엔드 및 백오피스 개발", "career": "경력 3년 이상", "empType": "정규직", "region": "서울", "deadline": "상시채용", "deadlineIso": null, "stack": "맞음: Java, Spring, RDBMS, JPA, AWS, SQS / 빠짐: NoSQL 실무, FFmpeg/미디어 처리, Kafka 실무", "match": ["Java", "Spring", "RDBMS", "JPA", "AWS", "SQS"], "gap": ["NoSQL 실무", "FFmpeg/미디어 처리", "Kafka 실무"], "tier": "2티어", "prioRaw": "2티어", "note": "Java/Spring·AWS·백오피스는 적합하나 미디어·트랜스코딩 도메인 실무 부재", "urls": ["https://www.wanted.co.kr/wd/376669"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "롯데카드|서버 개발자", "collected": "2026-12-06", "site": "원티드", "siteGroup": "원티드", "company": "롯데카드", "title": "서버 개발자", "role": "롯데카드 채널계 Java/Spring 서버 운영 및 개발", "career": "경력 3~8년", "empType": "정규직", "region": "서울", "deadline": "상시채용", "deadlineIso": null, "stack": "맞음: Java, Spring Boot, Git, CI/CD, RDB / 빠짐: Oracle 직접 경험, 금융/결제 도메인, 대용량 트래픽", "match": ["Java", "Spring Boot", "Git", "CI"], "gap": ["CD", "RDB / 빠짐: Oracle 직접 경험", "금융/결제 도메인", "대용량 트래픽"], "tier": "2티어", "prioRaw": "2티어", "note": "Java/Spring 3년·장애대응 적합, 필수 Oracle·금융 도메인 실무는 부족", "urls": ["https://www.wanted.co.kr/wd/400069"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "에스케이그룹 (SK)|[SK inc.(AX)] 전사 통합 Image 솔루션 제공 플랫폼 Application 개발.운영 PL", "collected": "2026-12-06", "site": "원티드", "siteGroup": "원티드", "company": "에스케이그룹 (SK)", "title": "[SK inc.(AX)] 전사 통합 Image 솔루션 제공 플랫폼 Application 개발.운영 PL", "role": "전사 통합 Image 플랫폼 Application 개발·운영 PL", "career": "경력 3년 이상", "empType": "정규직", "region": "서울", "deadline": "상시채용", "deadlineIso": null, "stack": "맞음: Java, Spring Boot, RDB, Jenkins, AWS / 빠짐: React, Oracle, Kafka 실무, Vision/PL", "match": ["Java", "Spring Boot", "RDB", "Jenkins", "AWS"], "gap": ["React", "Oracle", "Kafka 실무", "Vision/PL"], "tier": "2티어", "prioRaw": "2티어", "note": "Java/Spring·장애대응·CI/CD는 적합하나 React·Kafka 실무·PL 부담", "urls": ["https://www.wanted.co.kr/wd/387349"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "(주)뷰티셀렉션|[AX Dept] FDE (Forward Deployed Engineer)", "collected": "2026-12-06", "site": "리멤버", "siteGroup": "리멤버", "company": "(주)뷰티셀렉션", "title": "[AX Dept] FDE (Forward Deployed Engineer)", "role": "소비재 사내 플랫폼 및 멀티에이전트 백엔드(FDE)", "career": "경력 3년 이상", "empType": "정규직", "region": "지역 확인필요", "deadline": "채용시 마감", "deadlineIso": null, "stack": "맞음: Spring, PostgreSQL, AWS, Grafana, AI/Agent(사이드·POC) / 빠짐: Kotlin 실무, 멀티에이전트(A2A) 프로덕션", "match": ["Spring", "PostgreSQL", "AWS", "Grafana", "AI"], "gap": ["Agent(사이드·POC) / 빠짐: Kotlin 실무", "멀티에이전트(A2A) 프로덕션"], "tier": "2티어", "prioRaw": "2티어", "note": "Spring·AWS·PG 실무 충족하나 Kotlin·멀티에이전트는 사이드·POC 위주", "urls": ["https://career.rememberapp.co.kr/job/posting/331534"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "(주)휴머스온|솔루션 유지보수 개발자(Backend)", "collected": "2026-12-06", "site": "리멤버", "siteGroup": "리멤버", "company": "(주)휴머스온", "title": "솔루션 유지보수 개발자(Backend)", "role": "대량 메시지 발송 솔루션 유지보수 백엔드", "career": "경력 3~10년", "empType": "정규직", "region": "지역 확인필요", "deadline": "채용시 마감", "deadlineIso": null, "stack": "맞음: Java, Spring Boot, MySQL, MyBatis, Redis, 알림·장애대응 / 빠짐: Oracle, 대량 발송 솔루션 운영", "match": ["Java", "Spring Boot", "MySQL", "MyBatis", "Redis", "알림·장애대응"], "gap": ["Oracle", "대량 발송 솔루션 운영"], "tier": "2티어", "prioRaw": "2티어", "note": "Java·Spring·알림·장애대응 실무 적합, Oracle·솔루션 유지보수는 부재", "urls": ["https://career.rememberapp.co.kr/job/posting/345207"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "㈜나이스코어|[NICE코어] 백엔드 개발자(Java/Spring) 경력 채용", "collected": "2026-12-06", "site": "잡코리아", "siteGroup": "잡코리아", "company": "㈜나이스코어", "title": "[NICE코어] 백엔드 개발자(Java/Spring) 경력 채용", "role": "Java/Spring 백엔드 개발 및 서버·데이터 관리", "career": "경력3년↑", "empType": "정규직", "region": "서울 금천구", "deadline": "~01/31(일)", "deadlineIso": "2027-01-31", "stack": "맞음: Java, Spring, REST API / 빠짐: 상세 요건 미기재", "match": ["Java", "Spring", "REST API"], "gap": ["상세 요건 미기재"], "tier": "2티어", "prioRaw": "2티어", "note": "Java/Spring·3년↑ 조건 부합하나 공고 본문 상세 정보 부족", "urls": ["https://www.jobkorea.co.kr/Recruit/GI_Read/50480973"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "㈜사랑모아금융서비스|(주)사랑모아금융서비스 IT팀 경력 사원 채용(백엔드 개발자)", "collected": "2026-12-06", "site": "잡코리아", "siteGroup": "잡코리아", "company": "㈜사랑모아금융서비스", "title": "(주)사랑모아금융서비스 IT팀 경력 사원 채용(백엔드 개발자)", "role": "IT팀 Java/MySQL 백엔드 개발 및 유지보수", "career": "신입·경력", "empType": "정규직", "region": "부산 부산진구", "deadline": "~01/04(월)", "deadlineIso": "2027-01-04", "stack": "맞음: Java, MySQL, 서버관리 / 빠짐: Oracle, JS, 그룹웨어", "match": ["Java", "MySQL", "서버관리"], "gap": ["Oracle", "JS", "그룹웨어"], "tier": "2티어", "prioRaw": "2티어", "note": "Java·MySQL 실무와 연차 조건 부합, Oracle·그룹웨어는 미경험", "urls": ["https://www.jobkorea.co.kr/Recruit/GI_Read/50484738"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "SionicAI|Backend Developer", "collected": "2026-12-06", "site": "직행(원티드)", "siteGroup": "직행", "company": "SionicAI", "title": "Backend Developer", "role": "멀티 LLM 라우팅·과금 파이프라인·장애 폴백 플랫폼", "career": "3년 이상(경계)", "empType": "정규직", "region": "서울", "deadline": "상시채용 (`10-28` 게시)", "deadlineIso": null, "stack": "맞음: Spring, PostgreSQL, Redis, 장애 대응, AI 코딩 검증 / 빠짐: Kotlin·WebFlux·K8s·OCI 실무", "match": ["Spring", "PostgreSQL", "Redis", "장애 대응", "AI 코딩 검증"], "gap": ["Kotlin·WebFlux·K8s·OCI 실무"], "tier": "3티어", "prioRaw": "3티어", "note": "시리즈A 250억, AX 백엔드 최상위 포지션(허들 높음)", "urls": ["https://zighang.com/recruitment/c3bfb81f-274b-4c85-9049-87ced83d579c"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "웨이업|PG서비스 개발/운영 (Java, Spring)", "collected": "2026-12-06", "site": "직행(사람인)", "siteGroup": "직행", "company": "웨이업", "title": "PG서비스 개발/운영 (Java, Spring)", "role": "결제 서버·어드민·정산, 외부 금융사 API 연동", "career": "경력무관", "empType": "정규직", "region": "경기", "deadline": "2027-01-04 23:59 (`12-05` 게시)", "deadlineIso": "2027-01-04", "stack": "맞음: Java, Spring Boot, JPA, QueryDSL, SQL 최적화, AI 코드 개발 / 빠짐: PG 실무, 프론트 기본", "match": ["Java", "Spring Boot", "JPA", "QueryDSL", "SQL 최적화", "AI 코드 개발"], "gap": ["PG 실무", "프론트 기본"], "tier": "3티어", "prioRaw": "3티어", "note": "PG 결제·정산 도메인 진입용", "urls": ["https://zighang.com/recruitment/3f59eea2-6ce9-4a5c-80c7-c7406acc5aab"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "인스피언|Java 기반 EAI 개발자", "collected": "2026-12-06", "site": "직행(사람인)", "siteGroup": "직행", "company": "인스피언", "title": "Java 기반 EAI 개발자", "role": "SAP·외부 시스템 API/EAI 연계, 모니터링·장애 대응", "career": "경력무관", "empType": "정규직", "region": "서울", "deadline": "2027-01-02 23:59 (`12-04` 게시)", "deadlineIso": "2027-01-02", "stack": "맞음: Java, Spring Boot, SQL, API·연계, 장애 대응, 정보처리기사 / 빠짐: SAP PO/IS·Kafka 실무", "match": ["Java", "Spring Boot", "SQL", "API·연계", "장애 대응", "정보처리기사"], "gap": ["SAP PO/IS·Kafka 실무"], "tier": "3티어", "prioRaw": "3티어", "note": "코스닥 상장 EAI 기업, 과제 전형", "urls": ["https://zighang.com/recruitment/8f0f8b31-808c-4587-ae3b-f9a3b7bd343c"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "마크애니|[경력] 백엔드 개발자 (Java/Spring)", "collected": "2026-12-06", "site": "직행(잡코리아)", "siteGroup": "직행", "company": "마크애니", "title": "[경력] 백엔드 개발자 (Java/Spring)", "role": "정보보안 솔루션 백엔드 개발", "career": "3년 이상(경계)", "empType": "정규직", "region": "서울", "deadline": "2026-12-10 23:59 (`11-10` 게시)", "deadlineIso": "2026-12-10", "stack": "맞음: Java, Spring Boot, PostgreSQL, REST API, Git / 빠짐: 상세 업무 미기재", "match": ["Java", "Spring Boot", "PostgreSQL", "REST API", "Git"], "gap": ["상세 업무 미기재"], "tier": "3티어", "prioRaw": "3티어", "note": "정보보안 중견/강소, 마감 임박(D-4)", "urls": ["https://zighang.com/recruitment/603e7065-f406-4ad2-bf8e-5ab7bb41bdc2"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "빅링크에이아이|생성형 AI 빅데이터 마케팅 플랫폼 백엔드(JAVA)", "collected": "2026-12-06", "site": "직행(사람인)", "siteGroup": "직행", "company": "빅링크에이아이", "title": "생성형 AI 빅데이터 마케팅 플랫폼 백엔드(JAVA)", "role": "커머스·결제 API + OpenAI·HyperCLOVA X API 연동", "career": "경력무관", "empType": "정규직", "region": "서울", "deadline": "채용 시 마감 (`11-30` 게시)", "deadlineIso": null, "stack": "맞음: Java, Spring Boot, JPA, MyBatis, AWS, Linux, 생성형 AI API / 빠짐: 규모·안정성 미확인", "match": ["Java", "Spring Boot", "JPA", "MyBatis", "AWS", "Linux", "생성형 AI API"], "gap": ["규모·안정성 미확인"], "tier": "3티어", "prioRaw": "3티어", "note": "포폴 필수, 라이브 코딩 가능", "urls": ["https://zighang.com/recruitment/60376b00-c563-4d79-bd21-9507a86c1b7c"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "널리소프트(쌤157)|백엔드 개발자 (Java)", "collected": "2026-12-06", "site": "직행(원티드)", "siteGroup": "직행", "company": "널리소프트(쌤157)", "title": "백엔드 개발자 (Java)", "role": "AI 세금신고 쌤157 서버 개발·운영·데이터 모니터링", "career": "4년 이하", "empType": "정규직", "region": "서울", "deadline": "상시채용 (`11-17` 게시)", "deadlineIso": null, "stack": "맞음: Java, RDBMS, 인프라·장애 안정화 / 빠짐: 대규모 트래픽 실무", "match": ["Java", "RDBMS", "인프라·장애 안정화"], "gap": ["대규모 트래픽 실무"], "tier": "3티어", "prioRaw": "3티어", "note": "최근 장애 후 안정화 인력 채용, 포폴·GitHub 필수", "urls": ["https://zighang.com/recruitment/540b4136-e3a0-4b2e-8ac4-f7452849506d"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "포밸류소프트|금융권 SI 프로젝트 Java/Agent 개발", "collected": "2026-12-06", "site": "직행(그룹바이)", "siteGroup": "직행", "company": "포밸류소프트", "title": "금융권 SI 프로젝트 Java/Agent 개발", "role": "금융권 SI 프로젝트 투입, Spring Boot·API 연계·Agent/RAG", "career": "2~20년", "empType": "정규직", "region": "서울(의왕 우대)", "deadline": "상시채용 (`08-20` 게시)", "deadlineIso": null, "stack": "맞음: Spring Boot, API 연계, Agent·RAG / 빠짐: JSP·jQuery, 금융권 SI 경력", "match": ["Spring Boot", "API 연계", "Agent·RAG"], "gap": ["JSP·jQuery", "금융권 SI 경력"], "tier": "3티어", "prioRaw": "3티어", "note": "금융 SI 진입용(상주)", "urls": ["https://zighang.com/recruitment/955b4e9a-bee9-4582-b5df-3003e5b6e23d"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "솔리데오|AX사업본부 AX플랫폼운영팀 공공 BrityWorks 운영", "collected": "2026-12-06", "site": "직행(잡코리아)", "siteGroup": "직행", "company": "솔리데오", "title": "AX사업본부 AX플랫폼운영팀 공공 BrityWorks 운영", "role": "공공 AX 플랫폼 운영·개발", "career": "3년 이상(경계)", "empType": "정규직", "region": "서울", "deadline": "2027-01-01 23:59 (`11-02` 게시)", "deadlineIso": "2027-01-01", "stack": "맞음: Java, Spring, RAG·LLMOps / 빠짐: 전자정부프레임워크", "match": ["Java", "Spring", "RAG·LLMOps"], "gap": ["전자정부프레임워크"], "tier": "3티어", "prioRaw": "3티어", "note": "공공 AX 운영(SI/SM 성격)", "urls": ["https://zighang.com/recruitment/367141ef-7e94-4dfe-8b24-78b6e075f375"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "뉴로엑스티|의료 연동 · 플랫폼 엔지니어", "collected": "2026-12-06", "site": "직행(사람인)", "siteGroup": "직행", "company": "뉴로엑스티", "title": "의료 연동 · 플랫폼 엔지니어", "role": "EMR·PACS 연동, mTLS·인증서, AWS EKS·k3s, 팀 AI 규칙 자동화", "career": "3~7년(경계)", "empType": "정규직", "region": "서울", "deadline": "2027-01-24 23:59 (`11-29` 게시)", "deadlineIso": "2027-01-24", "stack": "맞음: EMR 연동, mTLS, AWS, Terraform, 팀 AI 리뷰·규칙 / 빠짐: Python·Go, HL7/DICOM, K8s 운영 실무", "match": ["EMR 연동", "mTLS", "AWS", "Terraform", "팀 AI 리뷰·규칙"], "gap": ["Python·Go", "HL7/DICOM", "K8s 운영 실무"], "tier": "3티어", "prioRaw": "3티어", "note": "업무 결은 완벽하나 필수 언어·K8s 실무 갭", "urls": ["https://zighang.com/recruitment/e098ad6f-e488-4685-9557-cf8bbd8e4510"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "에어스메디컬 / 피에프씨테크놀로지스|AX Engineer / AI Platform Engineer", "collected": "2026-12-06", "site": "직행", "siteGroup": "직행", "company": "에어스메디컬 / 피에프씨테크놀로지스", "title": "AX Engineer / AI Platform Engineer", "role": "사내 AI Workspace·MCP·워크플로우 / 금융 멀티에이전트·평가·권한·감사", "career": "3년 이상(경계)", "empType": "정규직", "region": "서울", "deadline": "상시채용 (`11-17` / `11-20` 게시)", "deadlineIso": null, "stack": "맞음: MCP·skill/hook, Human-in-the-loop, 평가·가드레일, AWS, Airflow / 빠짐: Python·TS·Go 실무, K8s 실무", "match": ["MCP·skill"], "gap": ["hook", "Human-in-the-loop", "평가·가드레일", "AWS", "Airflow / 빠짐: Python·TS·Go 실무", "K8s 실무"], "tier": "3티어", "prioRaw": "3티어", "note": "AX 결은 최상이나 비-Java 스택 갭", "urls": ["https://zighang.com/recruitment/0d96d7af-9c62-439e-bd57-c26e0e71a551", "https://zighang.com/recruitment/a194a923-13dc-4b7e-af8c-15f1652f10e2"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "다음|Daum 금융 개발팀 개발자", "collected": "2026-12-06", "site": "원티드", "siteGroup": "원티드", "company": "다음", "title": "Daum 금융 개발팀 개발자", "role": "금융 서비스 풀스택 및 AI Agent/RAG 개발", "career": "경력 3~8년", "empType": "정규직", "region": "경기", "deadline": "상시채용", "deadlineIso": null, "stack": "맞음: Java, RDBMS, Redis, Docker, CKA / 빠짐: 프론트엔드, RAG·K8s 실무", "match": ["Java", "RDBMS", "Redis", "Docker", "CKA"], "gap": ["프론트엔드", "RAG·K8s 실무"], "tier": "3티어", "prioRaw": "3티어", "note": "AI Agent·RAG·K8s·프론트 실무 필수로 사이드 경험만으론 장벽 높음", "urls": ["https://www.wanted.co.kr/wd/397972"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "스포카|백엔드 프로그래머(3~10년)", "collected": "2026-12-06", "site": "원티드", "siteGroup": "원티드", "company": "스포카", "title": "백엔드 프로그래머(3~10년)", "role": "키친보드 Kotlin·GraphQL 백엔드 개발", "career": "경력 3~10년", "empType": "정규직", "region": "서울", "deadline": "상시채용", "deadlineIso": null, "stack": "맞음: PostgreSQL, AWS, Terraform, AI프로젝트 / 빠짐: Kotlin(실무), GraphQL", "match": ["PostgreSQL", "AWS", "Terraform", "AI프로젝트"], "gap": ["Kotlin(실무)", "GraphQL"], "tier": "3티어", "prioRaw": "3티어", "note": "PG·AWS·AI요건은 맞으나 필수인 Kotlin 실무와 GraphQL 경험 부재가 큼", "urls": ["https://www.wanted.co.kr/wd/394079"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "골든플래닛|AI 에이전트 백엔드 개발자", "collected": "2026-12-06", "site": "원티드", "siteGroup": "원티드", "company": "골든플래닛", "title": "AI 에이전트 백엔드 개발자", "role": "Python 기반 AI 에이전트·RAG 백엔드 개발", "career": "경력 3~10년", "empType": "정규직", "region": "서울", "deadline": "상시채용", "deadlineIso": null, "stack": "맞음: LangGraph·FastAPI(사이드), AWS, DB / 빠짐: Python·Agent·GCP 실무", "match": ["LangGraph·FastAPI(사이드)", "AWS", "DB"], "gap": ["Python·Agent·GCP 실무"], "tier": "3티어", "prioRaw": "3티어", "note": "LangGraph·FastAPI 사이드 경험은 있으나 Python·Agent·GCP 실무 경력 부족", "urls": ["https://www.wanted.co.kr/wd/345428"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "와탭랩스(WhaTapLabs)|Kubernetes 에이전트 개발자 (GPU/AI Observability)", "collected": "2026-12-06", "site": "원티드", "siteGroup": "원티드", "company": "와탭랩스(WhaTapLabs)", "title": "Kubernetes 에이전트 개발자 (GPU/AI Observability)", "role": "K8s·GPU 메트릭 수집 에이전트 개발", "career": "경력 3~10년", "empType": "정규직", "region": "서울", "deadline": "상시채용", "deadlineIso": null, "stack": "맞음: Java, CKA, AWS자격, Grafana / 빠짐: K8s에이전트, 소켓, GPU모니터링 실무", "match": ["Java", "CKA", "AWS자격", "Grafana"], "gap": ["K8s에이전트", "소켓", "GPU모니터링 실무"], "tier": "3티어", "prioRaw": "3티어", "note": "Java·CKA·Grafana는 맞으나 시스템 에이전트·소켓·GPU 모니터링 실무 부재", "urls": ["https://www.wanted.co.kr/wd/326613"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "드림어스컴퍼니|콘텐츠 플랫폼 백엔드 개발(신입)", "collected": "2026-12-06", "site": "원티드", "siteGroup": "원티드", "company": "드림어스컴퍼니", "title": "콘텐츠 플랫폼 백엔드 개발(신입)", "role": "미디어 파이프라인·백오피스 신입 백엔드", "career": "신입~1년", "empType": "정규직", "region": "서울", "deadline": "상시채용", "deadlineIso": null, "stack": "맞음: Java, Spring, RDBMS, AWS, 컴공 / 빠짐: 미디어·트랜스코딩 도메인", "match": ["Java", "Spring", "RDBMS", "AWS", "컴공"], "gap": ["미디어·트랜스코딩 도메인"], "tier": "3티어", "prioRaw": "3티어", "note": "스택은 충족하나 신입~1년 트랙으로 3년차 경력 연차와 채용 레벨 불일치", "urls": ["https://www.wanted.co.kr/wd/373760"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "다겸|MES 개발자 (Java / javascript)", "collected": "2026-12-06", "site": "원티드", "siteGroup": "원티드", "company": "다겸", "title": "MES 개발자 (Java / javascript)", "role": "스마트팩토리 MES Java·웹 풀스택 개발", "career": "경력 3~8년", "empType": "정규직", "region": "서울", "deadline": "상시채용", "deadlineIso": null, "stack": "맞음: Java, Spring, REST API, Linux, 외부연동 / 빠짐: JS/CSS웹, MES·설비도메인", "match": ["Java", "Spring", "REST API", "Linux", "외부연동"], "gap": ["JS/CSS웹", "MES·설비도메인"], "tier": "3티어", "prioRaw": "3티어", "note": "Java·Spring·연동 경험은 맞으나 JS/CSS 웹개발 필수 및 MES·설비 도메인 부재", "urls": ["https://www.wanted.co.kr/wd/401481"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "로버스(RoversInc.)|솔루션 개발자 (AI 농업 솔루션·백엔드)", "collected": "2026-12-06", "site": "원티드", "siteGroup": "원티드", "company": "로버스(RoversInc.)", "title": "솔루션 개발자 (AI 농업 솔루션·백엔드)", "role": "농업 육종 데이터 백엔드 및 LLM 엑셀 해석 기능 개발", "career": "경력무관", "empType": "정규직", "region": "경기", "deadline": "2027-01-30", "deadlineIso": "2027-01-30", "stack": "맞음: 백엔드 API, 배포/장애대응, LLM tool calling(사이드) / 빠짐: ML 라이프사이클 실무, 농업 도메인", "match": ["백엔드 API", "배포"], "gap": ["장애대응", "LLM tool calling(사이드) / 빠짐: ML 라이프사이클 실무", "농업 도메인"], "tier": "3티어", "prioRaw": "3티어", "note": "백엔드·LLM 사이드는 맞으나 필수 ML 라이프사이클 실무와 농업 도메인 부재", "urls": ["https://www.wanted.co.kr/wd/401250"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "(주)맨파워써치|AIoT 서비스 백앤드 개발자", "collected": "2026-12-06", "site": "리멤버", "siteGroup": "리멤버", "company": "(주)맨파워써치", "title": "AIoT 서비스 백앤드 개발자", "role": "AIoT 대용량 시계열 스트리밍 백엔드 개발", "career": "경력 3~10년", "empType": "정규직", "region": "지역 확인필요", "deadline": "채용시 마감", "deadlineIso": null, "stack": "맞음: Java, Spring, JPA, MyBatis, AWS, Docker / 빠짐: MQTT(필수), Kafka 실무, ClickHouse", "match": ["Java", "Spring", "JPA", "MyBatis", "AWS", "Docker"], "gap": ["MQTT(필수)", "Kafka 실무", "ClickHouse"], "tier": "3티어", "prioRaw": "3티어", "note": "Java·AWS는 맞으나 필수 MQTT와 핵심 Kafka·OLAP 실무 부재", "urls": ["https://career.rememberapp.co.kr/job/posting/322621"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "에스피코리아|백엔드 개발자 [1-3년]", "collected": "2026-12-06", "site": "잡코리아", "siteGroup": "잡코리아", "company": "에스피코리아", "title": "백엔드 개발자 [1-3년]", "role": "백엔드 개발 및 서버 관리(1~3년)", "career": "경력1년↑", "empType": "정규직", "region": "서울 강서구", "deadline": "~12/31(목)", "deadlineIso": "2026-12-31", "stack": "맞음: HTTP, 서버관리 / 빠짐: 요구 언어·스택 미기재", "match": ["HTTP", "서버관리"], "gap": ["요구 언어·스택 미기재"], "tier": "3티어", "prioRaw": "3티어", "note": "1~3년 연차는 맞으나 기술 스택과 구체 업무가 공고에 누락됨", "urls": ["https://www.jobkorea.co.kr/Recruit/GI_Read/50465603"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "㈜경포씨엔씨|[시청/27년 1월] 금융사 AI Agent 개발 및 운영", "collected": "2026-12-06", "site": "잡코리아", "siteGroup": "잡코리아", "company": "㈜경포씨엔씨", "title": "[시청/27년 1월] 금융사 AI Agent 개발 및 운영", "role": "금융사 AI Agent 개발 및 운영(상주)", "career": "경력3년↑", "empType": "정규직", "region": "서울 중구", "deadline": "~01/04(월)", "deadlineIso": "2027-01-04", "stack": "맞음: AI Agent(사이드/POC) / 빠짐: AI 실무, 금융 도메인", "match": ["AI Agent(사이드"], "gap": ["POC) / 빠짐: AI 실무", "금융 도메인"], "tier": "3티어", "prioRaw": "3티어", "note": "AI Agent 경험이 사이드·POC 위주이고 공고 상세 스택 미기재", "urls": ["https://www.jobkorea.co.kr/Recruit/GI_Read/50487228"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "㈜베스티아소프트|[10545. JAVA(더존 ERP 인사총무등) 신한DS 사내시스템운영 - SM]", "collected": "2026-12-06", "site": "잡코리아", "siteGroup": "잡코리아", "company": "㈜베스티아소프트", "title": "[10545. JAVA(더존 ERP 인사총무등) 신한DS 사내시스템운영 - SM]", "role": "신한DS 사내시스템(더존 ERP) Java 운영 SM", "career": "경력무관", "empType": "정규직", "region": "서울 중구", "deadline": "~01/02(토)", "deadlineIso": "2027-01-02", "stack": "맞음: Java / 빠짐: 더존 ERP, 인사총무 SM", "match": ["Java"], "gap": ["더존 ERP", "인사총무 SM"], "tier": "3티어", "prioRaw": "3티어", "note": "Java·경력무관 조건은 맞으나 더존 ERP 인사총무 운영 경험 부재", "urls": ["https://www.jobkorea.co.kr/Recruit/GI_Read/50473180"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "카카오페이|서버 개발자 - 데이터 플랫폼", "collected": "2026-11-08", "site": "카카오페이 채용", "siteGroup": "기타", "company": "카카오페이", "title": "서버 개발자 - 데이터 플랫폼", "role": "고성능 데이터 서빙 API, 대용량 처리", "career": "1년 이상 서버 개발, 컴퓨터공학 전공", "empType": "정규직", "region": "판교", "deadline": "채용 시 마감", "deadlineIso": null, "stack": "맞음: Kotlin, Spring Boot, MySQL, Redis / 빠짐: Kafka, MongoDB", "match": ["Kotlin", "Spring Boot", "MySQL", "Redis"], "gap": ["Kafka", "MongoDB"], "tier": "트랙2 경력", "prioRaw": "트랙2 경력", "note": "핀테크 본체이나 코어(결제·원장) 아님", "urls": ["https://careers.kakaopay.com/ko/o/235177"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "토스·토스뱅크·토스증권 등 7개 계열사|서버 개발자 (통합 공고, 20개 포지션. 토스뱅크 Product·Platform·여신·계정계 포함)", "collected": "2026-11-08", "site": "토스 채용", "siteGroup": "기타", "company": "토스·토스뱅크·토스증권 등 7개 계열사", "title": "서버 개발자 (통합 공고, 20개 포지션. 토스뱅크 Product·Platform·여신·계정계 포함)", "role": "계열사별 서버 개발", "career": "세부 포지션별 상이(상세 미확인. 리멤버의 토스뱅크 계정계 공고는 경력 무관 표기)", "empType": "정규직", "region": "서울", "deadline": "채용 시 마감", "deadlineIso": null, "stack": "맞음: Kotlin, Java, Spring", "match": ["Kotlin", "Java", "Spring"], "gap": [], "tier": "트랙2 경력, 금융 코어(토스뱅크 계정계·여신)", "prioRaw": "트랙2 경력, 금융 코어(토스뱅크 계정계·여신)", "note": "세부 포지션 요건 확인 필요", "urls": ["https://toss.im/career/job-detail?job_id=4071141003"], "status": "미검토", "inBoard": false, "excluded": false}, {"id": "에이아이콴텍|로보어드바이저 IRP 시스템 개발", "collected": "2026-11-07", "site": "잡코리아", "siteGroup": "잡코리아", "company": "에이아이콴텍", "title": "로보어드바이저 IRP 시스템 개발", "role": "로보어드바이저 IRP 시스템 풀스택", "career": "3년 이상(경계)", "empType": "정규직(수습 3개월)", "region": "서울 여의도", "deadline": "2026-12-15", "deadlineIso": "2026-12-15", "stack": "맞음: Java, Spring, SQL / 빠짐: React, Vue.js, jQuery", "match": ["Java", "Spring", "SQL"], "gap": ["React", "Vue.js", "jQuery"], "tier": "트랙2 경력", "prioRaw": "트랙2 경력", "note": "핀테크, 풀스택, 모집 1명에 지원자 25명(11-07)", "urls": ["https://www.jobkorea.co.kr/Recruit/GI_Read/50183304"], "status": "미검토", "inBoard": false, "excluded": false}];
+    const TODAY_ISO = "2026-12-06";
+    const GH_REPO = "hanbonghun/job-dashboard";
+    const STATE_FILE = "state.json";
+    const LS_REVIEWED = "job_dash_reviewed_v4";
+    const LS_PLANNED = "job_dash_planned_v4";
+    const LS_TOKEN = "job_dash_gh_pat_v1";
 
     function daysUntil(iso) {
       if (!iso) return null;
@@ -219,182 +327,614 @@
       return Math.round((b - a) / 86400000);
     }
 
-    const enriched = JOBS.map((j, idx) => ({
-      ...j,
-      _idx: idx,
-      dday: daysUntil(j.deadlineIso),
-      tierRank: j.tier === "1티어" ? 0 : j.tier === "2티어" ? 1 : j.tier === "3티어" ? 2 : 3
-    }));
+    const JOBS = RAW_JOBS.map(j => {
+      const dd = daysUntil(j.deadlineIso);
+      let dLabel = j.deadline || "상시채용";
+      if (dd !== null) {
+        if (dd < 0) dLabel = "마감";
+        else if (dd === 0) dLabel = "D-Day";
+        else dLabel = `D-${dd}`;
+      } else if (dLabel.includes("채용")) {
+        dLabel = "채용시 마감";
+      } else if (dLabel.includes("상시")) {
+        dLabel = "상시채용";
+      }
+      return {
+        ...j,
+        dDay: dd,
+        dLabel,
+        tierRank: j.tier === "1티어" ? 0 : j.tier === "2티어" ? 1 : j.tier === "3티어" ? 2 : 3,
+      };
+    });
+
+    function loadSet(key, fallbackArr) {
+      try {
+        const v = localStorage.getItem(key);
+        if (v) return new Set(JSON.parse(v));
+      } catch (e) {}
+      return new Set(fallbackArr);
+    }
+
+    let reviewedSet = loadSet(LS_REVIEWED, JOBS.filter(j => j.excluded).map(j => j.id));
+    let plannedSet = loadSet(LS_PLANNED, JOBS.filter(j => j.inBoard).map(j => j.id));
+    let remoteSha = null;
+    let syncTimer = null;
+
+    let state = {
+      tab: "UNREVIEWED",
+      query: "",
+      tier: "ALL",
+      site: "ALL",
+      sort: "tier_deadline",
+      selectedId: JOBS[0]?.id || "",
+    };
 
     function escapeHtml(s) {
       return String(s || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
     }
 
-    function updateKpis() {
-      document.getElementById("vAll").textContent = enriched.length;
-      document.getElementById("vT1").textContent = enriched.filter(j => j.tier === "1티어").length;
-      document.getElementById("vUrgent").textContent = enriched.filter(j => j.dday !== null && j.dday >= 0 && j.dday <= 7).length;
-      document.getElementById("vUnreviewed").textContent = enriched.filter(j => j.status === "미검토").length;
+    function escapeAttr(s) {
+      return escapeHtml(s).replace(/'/g, "&#39;");
     }
 
-    function sortJobs(list) {
-      const deadlineScore = (j) => {
-        if (j.dday === null) return 99999;
-        if (j.dday < 0) return 100000 - j.dday; // 마감 지난 건 맨 뒤
-        return j.dday;
-      };
-      return [...list].sort((a, b) => {
-        if (state.sortBy === "deadline") {
-          return deadlineScore(a) - deadlineScore(b) || a.tierRank - b.tierRank || b.collected.localeCompare(a.collected);
-        }
-        if (state.sortBy === "collected") {
-          return b.collected.localeCompare(a.collected) || a.tierRank - b.tierRank || deadlineScore(a) - deadlineScore(b);
-        }
-        if (state.sortBy === "tier_collected") {
-          return a.tierRank - b.tierRank || b.collected.localeCompare(a.collected) || deadlineScore(a) - deadlineScore(b);
-        }
-        if (state.sortBy === "company") {
-          return a.company.localeCompare(b.company, "ko");
-        }
-        // tier_deadline
-        return a.tierRank - b.tierRank || deadlineScore(a) - deadlineScore(b) || b.collected.localeCompare(a.collected);
-      });
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add("hidden"), 2200);
     }
 
-    function render() {
-      const q = state.q.trim().toLowerCase();
-      let filtered = enriched.filter(j => {
+    function setSyncBadge(text, isError) {
+      for (const id of ["syncStatusDesktop", "syncStatusMobile"]) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        el.textContent = text;
+        el.className = isError
+          ? "font-label text-label-sm text-urgent"
+          : "font-label text-label-sm text-on-match-container";
+      }
+    }
+
+    function persistLocal() {
+      try {
+        localStorage.setItem(LS_REVIEWED, JSON.stringify([...reviewedSet]));
+        localStorage.setItem(LS_PLANNED, JSON.stringify([...plannedSet]));
+      } catch (e) {}
+    }
+
+    function getToken() {
+      try { return (localStorage.getItem(LS_TOKEN) || "").trim(); } catch (e) { return ""; }
+    }
+
+    async function pullRemoteState(silent = true, mergeLocal = false) {
+      const token = getToken();
+      try {
+        let data = null;
+        if (token) {
+          const r = await fetch(`https://api.github.com/repos/${GH_REPO}/contents/${STATE_FILE}?t=${Date.now()}`, {
+            headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" },
+            cache: "no-store"
+          });
+          if (r.ok) {
+            const j = await r.json();
+            remoteSha = j.sha;
+            const decoded = new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\n/g, "")), c => c.charCodeAt(0)));
+            data = JSON.parse(decoded);
+          }
+        } else {
+          const r = await fetch(`./${STATE_FILE}?t=${Date.now()}`, { cache: "no-store" });
+          if (r.ok) data = await r.json();
+        }
+        if (data) {
+          if (Array.isArray(data.planned)) {
+            const base = mergeLocal ? [...plannedSet] : JOBS.filter(j => j.inBoard).map(j => j.id);
+            plannedSet = new Set([...base, ...data.planned]);
+          }
+          if (Array.isArray(data.reviewed)) {
+            const baseRev = mergeLocal ? [...reviewedSet] : [];
+            reviewedSet = new Set([...baseRev, ...data.reviewed]);
+          }
+          persistLocal();
+          render();
+          if (token) setSyncBadge("동기화됨 ✓", false);
+          if (!silent) showToast("원격 상태를 불러왔습니다");
+        }
+      } catch (e) {
+        if (!silent) showToast("불러오기 실패: 네트워크 확인");
+      }
+    }
+
+    async function pushRemoteState() {
+      const token = getToken();
+      if (!token) return;
+      setSyncBadge("저장 중...", false);
+      try {
+        // 최신 sha 확보
+        const getR = await fetch(`https://api.github.com/repos/${GH_REPO}/contents/${STATE_FILE}?t=${Date.now()}`, {
+          headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" },
+          cache: "no-store"
+        });
+        if (getR.ok) {
+          const gj = await getR.json();
+          remoteSha = gj.sha;
+        }
+        const payloadObj = {
+          updatedAt: new Date().toISOString(),
+          planned: [...plannedSet],
+          reviewed: [...reviewedSet],
+        };
+        const bytes = new TextEncoder().encode(JSON.stringify(payloadObj, null, 2) + "\n");
+        let bin = "";
+        bytes.forEach(b => { bin += String.fromCharCode(b); });
+        const body = {
+          message: "chore: sync planned/reviewed state",
+          content: btoa(bin),
+        };
+        if (remoteSha) body.sha = remoteSha;
+
+        const putR = await fetch(`https://api.github.com/repos/${GH_REPO}/contents/${STATE_FILE}`, {
+          method: "PUT",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: "application/vnd.github+json",
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(body),
+        });
+        if (!putR.ok) throw new Error(`HTTP ${putR.status}`);
+        const pj = await putR.json();
+        remoteSha = pj.content?.sha || remoteSha;
+        setSyncBadge("동기화됨 ✓", false);
+      } catch (e) {
+        setSyncBadge("동기화 오류", true);
+        showToast("동기화 실패: 토큰 권한을 확인하세요");
+      }
+    }
+
+    function schedulePush() {
+      persistLocal();
+      if (!getToken()) return;
+      clearTimeout(syncTimer);
+      syncTimer = setTimeout(pushRemoteState, 500);
+    }
+
+    function deadlineScore(j) {
+      if (j.dDay === null) return 99999;
+      if (j.dDay < 0) return 100000 - j.dDay;
+      return j.dDay;
+    }
+
+    function isUrgentJob(j) {
+      return j.dDay !== null && j.dDay >= 0 && j.dDay <= 7;
+    }
+
+    function getFilteredList() {
+      const q = state.query.trim().toLowerCase();
+      let list = JOBS.filter(j => {
+        const isRev = reviewedSet.has(j.id);
+        const isPlan = plannedSet.has(j.id);
+        if (state.tab === "UNREVIEWED" && (isRev || isPlan)) return false;
+        if (state.tab === "PLANNED" && !isPlan) return false;
+        if (state.tab === "T1" && j.tier !== "1티어") return false;
+        if (state.tab === "URGENT" && !isUrgentJob(j)) return false;
         if (state.tier !== "ALL" && j.tier !== state.tier) return false;
         if (state.site !== "ALL" && j.siteGroup !== state.site) return false;
-        if (state.status === "UNREVIEWED" && j.status !== "미검토") return false;
-        if (state.status === "BOARD" && !j.status.includes("보드")) return false;
-        if (state.urgentOnly && !(j.dday !== null && j.dday >= 0 && j.dday <= 7)) return false;
         if (q) {
           const hay = `${j.company} ${j.title} ${j.role} ${j.stack} ${j.region} ${j.note} ${j.site}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
       });
-      filtered = sortJobs(filtered);
 
-      document.getElementById("shownCount").textContent = `표시 ${filtered.length}건 / 전체 ${enriched.length}건`;
-      document.getElementById("checkedInfo").textContent = state.checked.size ? `기기 내 확인 표시 ${state.checked.size}건` : "";
+      list.sort((a, b) => {
+        if (state.sort === "deadline") {
+          return deadlineScore(a) - deadlineScore(b) || a.tierRank - b.tierRank || b.collected.localeCompare(a.collected);
+        }
+        if (state.sort === "collected") {
+          return b.collected.localeCompare(a.collected) || a.tierRank - b.tierRank || deadlineScore(a) - deadlineScore(b);
+        }
+        if (state.sort === "company") {
+          return a.company.localeCompare(b.company, "ko");
+        }
+        return a.tierRank - b.tierRank || deadlineScore(a) - deadlineScore(b) || b.collected.localeCompare(a.collected);
+      });
+      return list;
+    }
 
-      const container = document.getElementById("cards");
-      if (!filtered.length) {
-        container.innerHTML = '<div class="empty">조건에 맞는 공고가 없습니다.</div>';
+    function updateCounts() {
+      const counts = {
+        ALL: JOBS.length,
+        T1: JOBS.filter(j => j.tier === "1티어").length,
+        URGENT: JOBS.filter(isUrgentJob).length,
+        PLANNED: JOBS.filter(j => plannedSet.has(j.id)).length,
+        UNREVIEWED: JOBS.filter(j => !reviewedSet.has(j.id) && !plannedSet.has(j.id)).length,
+      };
+      document.querySelectorAll("[data-count]").forEach(el => {
+        const k = el.dataset.count;
+        if (k in counts) el.textContent = counts[k];
+      });
+    }
+
+    function updateTabUI() {
+      document.querySelectorAll(".d-tab").forEach(btn => {
+        const act = btn.dataset.tab === state.tab;
+        btn.className = act
+          ? "d-tab h-full inline-flex items-center gap-1.5 border-b-2 border-light-primary text-light-primary font-label text-label-lg"
+          : "d-tab h-full inline-flex items-center gap-1.5 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg";
+      });
+      document.querySelectorAll(".m-tab").forEach(btn => {
+        const act = btn.dataset.tab === state.tab;
+        btn.className = act
+          ? "m-tab shrink-0 py-2 border-b-2 border-light-primary text-light-primary font-label text-label-md inline-flex items-center gap-1"
+          : "m-tab shrink-0 py-2 border-b-2 border-transparent text-light-on-surface-variant font-label text-label-md inline-flex items-center gap-1";
+      });
+      const showCopy = state.tab === "PLANNED" && plannedSet.size > 0;
+      document.getElementById("dCopyPlannedBtn").classList.toggle("hidden", !showCopy);
+      document.getElementById("mCopyPlannedBtn").classList.toggle("hidden", !showCopy);
+    }
+
+    function renderDesktop(list) {
+      document.getElementById("dShownCount").textContent = `${list.length}개 공고`;
+      const listEl = document.getElementById("dJobList");
+      const detailEl = document.getElementById("dDetailPane");
+
+      if (!list.length) {
+        listEl.innerHTML = `
+          <div class="p-8 text-center flex flex-col items-center gap-2">
+            <span class="material-symbols-outlined text-[28px] text-light-on-surface-variant">search_off</span>
+            <p class="font-title text-title-md text-light-on-surface">${state.tab === "PLANNED" ? "아직 지원 예정으로 표시한 공고가 없습니다" : "조건에 맞는 공고가 없습니다"}</p>
+            <button data-action="reset" type="button" class="mt-2 px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md">전체 공고 보기</button>
+          </div>
+        `;
+        detailEl.innerHTML = `
+          <div class="py-16 text-center text-light-on-surface-variant font-body text-body-md">
+            왼쪽 목록에서 공고를 선택하면 상세 정보가 표시됩니다.
+          </div>
+        `;
         return;
       }
 
-      container.innerHTML = filtered.map(j => {
-        const tierCls = j.tier === "1티어" ? "t1" : j.tier === "2티어" ? "t2" : "t3";
-        const isChecked = state.checked.has(j.id);
-        let dBadge = "";
-        if (j.dday !== null) {
-          if (j.dday < 0) dBadge = '<span class="badge site">마감</span>';
-          else if (j.dday === 0) dBadge = '<span class="badge urgent">D-Day</span>';
-          else if (j.dday <= 7) dBadge = `<span class="badge urgent">D-${j.dday}</span>`;
-          else dBadge = `<span class="badge site">D-${j.dday}</span>`;
-        }
-        const statusBadge = j.status.includes("보드") ? '<span class="badge board">보드 추가</span>' : "";
-        const urlBtns = j.urls.map((u, i) =>
-          `<a class="btn" href="${escapeHtml(u)}" target="_blank" rel="noopener noreferrer">${j.urls.length > 1 ? `공고 ${i+1} 열기` : "공고 열기"}</a>`
-        ).join("");
+      if (!list.some(j => j.id === state.selectedId)) {
+        state.selectedId = list[0].id;
+      }
+
+      listEl.innerHTML = list.map(j => {
+        const isSelected = j.id === state.selectedId;
+        const isRev = reviewedSet.has(j.id);
+        const isPlan = plannedSet.has(j.id);
+        const urg = isUrgentJob(j);
+        const previewStacks = j.match.slice(0, 3).join(", ");
         return `
-          <article class="card ${isChecked ? "checked" : ""}" data-id="${escapeHtml(j.id)}">
-            <div class="card-top">
-              <span class="badge ${tierCls}">${escapeHtml(j.tier)}</span>
-              <span class="badge site">${escapeHtml(j.site)}</span>
-              ${dBadge}
-              ${statusBadge}
-              <span class="company">${escapeHtml(j.company)}</span>
+          <button data-select="${escapeAttr(j.id)}" type="button" class="w-full text-left px-4 py-3.5 transition-colors flex flex-col gap-1.5 border-l-2 ${isSelected ? "bg-light-primary-container/60 border-light-primary" : "bg-light-surface-container-lowest border-transparent hover:bg-light-surface-container-low"} ${isRev && !isPlan ? "opacity-60" : ""}">
+            <div class="flex items-center justify-between gap-2 w-full">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="font-label text-label-md text-light-on-surface-variant truncate">${escapeHtml(j.company)}</span>
+                <span class="text-light-on-surface-variant">·</span>
+                <span class="font-label text-label-sm shrink-0 ${j.tier === "1티어" ? "text-on-match-container font-semibold" : "text-light-on-surface-variant"}">${escapeHtml(j.tier)}</span>
+                ${isPlan ? '<span class="px-1.5 py-0.5 rounded-sm bg-light-tertiary-container text-light-on-tertiary-container font-label text-[11px] shrink-0">지원예정</span>' : ""}
+              </div>
+              <span class="font-mono text-mono-sm tabular-nums shrink-0 ${urg ? "text-on-urgent-container font-semibold" : "text-light-on-surface-variant"}">${escapeHtml(j.dLabel)}</span>
             </div>
-            <h2 class="title">${escapeHtml(j.title)}</h2>
-            <div class="meta">
-              <span>${escapeHtml(j.career)}</span>
-              <span>· ${escapeHtml(j.region)}</span>
-              <span>· 마감: ${escapeHtml(j.deadlineIso || j.deadline)}</span>
-              <span>· 수집: ${escapeHtml(j.collected)}</span>
+            <h2 class="font-title text-title-md text-light-on-surface">${escapeHtml(j.title)}</h2>
+            <div class="flex items-center justify-between gap-2 w-full pt-0.5">
+              <span class="font-label text-label-sm text-light-on-surface-variant truncate">${escapeHtml(j.career)} · ${escapeHtml(j.region)}${previewStacks ? " · " + escapeHtml(previewStacks) : ""}</span>
+              <span class="flex items-center gap-1 shrink-0">
+                ${isPlan ? '<span class="material-symbols-outlined icon-filled text-[16px] text-light-tertiary" aria-label="지원 예정">bookmark</span>' : ""}
+                ${isRev ? '<span class="material-symbols-outlined text-[16px] text-light-secondary" aria-label="검토됨">check_circle</span>' : ""}
+              </span>
             </div>
-            <div class="stack">${escapeHtml(j.stack)}</div>
-            <div class="note">${escapeHtml(j.note)}</div>
-            <div class="actions">
+          </button>
+        `;
+      }).join("");
+
+      const sel = list.find(j => j.id === state.selectedId) || list[0];
+      const isSelRev = reviewedSet.has(sel.id);
+      const isSelPlan = plannedSet.has(sel.id);
+      const selUrg = isUrgentJob(sel);
+
+      const urlBtns = sel.urls.map((u, i) => `
+        <a href="${escapeAttr(u)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90">
+          <span>${sel.urls.length > 1 ? `공고 ${i + 1} 보기` : "공고 보기"}</span>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+        </a>
+      `).join("");
+
+      detailEl.innerHTML = `
+        <div class="flex flex-col gap-6">
+          <div class="flex flex-col gap-3 pb-5 border-b border-light-outline-variant">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center flex-wrap gap-2">
+                <span class="font-label text-label-lg text-light-on-surface-variant">${escapeHtml(sel.company)}</span>
+                <span class="px-2 py-0.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">${escapeHtml(sel.site)}</span>
+                <span class="px-2 py-0.5 rounded-sm ${sel.tier === "1티어" ? "bg-match-container text-on-match-container" : "bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant"} font-label text-label-sm">${escapeHtml(sel.tier)}</span>
+                ${sel.inBoard ? '<span class="px-2 py-0.5 rounded-sm bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">보드 등록됨</span>' : ""}
+              </div>
+              <span class="px-2.5 py-0.5 rounded-sm font-mono text-mono-sm tabular-nums ${selUrg ? "bg-urgent-container text-on-urgent-container font-semibold" : "bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant"}">${escapeHtml(sel.dLabel)}</span>
+            </div>
+
+            <h2 class="font-headline text-headline-lg text-light-on-surface">${escapeHtml(sel.title)}</h2>
+
+            <div class="flex flex-wrap items-center gap-4 text-body-sm text-light-on-surface-variant pt-1">
+              <span class="inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">badge</span>
+                <span>${escapeHtml(sel.career)}</span>
+              </span>
+              <span class="inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">location_on</span>
+                <span>${escapeHtml(sel.region)}</span>
+              </span>
+              <span class="inline-flex items-center gap-1 font-mono text-mono-sm tabular-nums">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">event</span>
+                <span>마감 ${escapeHtml(sel.deadlineIso || sel.deadline)}</span>
+              </span>
+              <span class="inline-flex items-center gap-1 font-mono text-mono-sm tabular-nums">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
+                <span>수집 ${escapeHtml(sel.collected)}</span>
+              </span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 pt-2">
               ${urlBtns}
-              <button class="btn secondary toggle-check" type="button">${isChecked ? "확인 해제" : "확인 표시"}</button>
+              <button data-plan="${escapeAttr(sel.id)}" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border ${isSelPlan ? "bg-light-tertiary text-light-on-tertiary border-light-tertiary" : "bg-light-surface-container-lowest border-light-outline-variant text-light-on-surface hover:bg-light-tertiary-container hover:text-light-on-tertiary-container"} font-label text-label-lg transition-colors">
+                <span class="material-symbols-outlined ${isSelPlan ? "icon-filled" : ""} text-[16px]" aria-hidden="true">${isSelPlan ? "bookmark_added" : "bookmark_add"}</span>
+                <span>${isSelPlan ? "지원 예정됨" : "지원 예정"}</span>
+              </button>
+              <button data-review="${escapeAttr(sel.id)}" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border ${isSelRev ? "bg-match-container border-transparent text-on-match-container" : "bg-light-surface-container-lowest border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low"} font-label text-label-lg transition-colors">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">${isSelRev ? "task_alt" : "check_circle"}</span>
+                <span>${isSelRev ? "검토됨" : "검토 완료"}</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-4">
+            <h3 class="font-title text-title-md text-light-on-surface">기술 스택 매칭</h3>
+            <div class="flex flex-col gap-3">
+              <div class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-light-on-surface-variant">충족 역량</span>
+                <div class="flex flex-wrap gap-1.5">
+                  ${sel.match.length ? sel.match.map(s => `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-md"><span class="w-1.5 h-1.5 rounded-full bg-match" aria-hidden="true"></span>${escapeHtml(s)}</span>`).join("") : '<span class="text-body-sm text-light-on-surface-variant">상세 요강 확인 필요</span>'}
+                </div>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-light-on-surface-variant">보완 · 확인 필요</span>
+                <div class="flex flex-wrap gap-1.5">
+                  ${sel.gap.length ? sel.gap.map(s => `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-md"><span class="w-1.5 h-1.5 rounded-full bg-gap" aria-hidden="true"></span>${escapeHtml(s)}</span>`).join("") : '<span class="text-body-sm text-on-match-container">핵심 스택 갭 없음</span>'}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-3 pt-4 border-t border-light-outline-variant">
+            ${sel.role ? `<div><h3 class="font-title text-title-md text-light-on-surface mb-1">주요 업무</h3><p class="font-body text-body-md text-light-on-surface-variant leading-relaxed">${escapeHtml(sel.role)}</p></div>` : ""}
+            <div>
+              <h3 class="font-title text-title-md text-light-on-surface mb-1">요약 메모</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant leading-relaxed">${escapeHtml(sel.note)}</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMobile(list) {
+      document.getElementById("mCountLabel").textContent = `${list.length}개 공고`;
+      const container = document.getElementById("mList");
+
+      if (!list.length) {
+        container.innerHTML = `
+          <div class="p-8 text-center flex flex-col items-center gap-2">
+            <span class="material-symbols-outlined text-[28px] text-light-on-surface-variant">search_off</span>
+            <p class="font-title text-title-md text-light-on-surface">${state.tab === "PLANNED" ? "지원 예정 공고가 없습니다" : "조건에 맞는 공고가 없습니다"}</p>
+            <button data-action="reset" type="button" class="mt-1 px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md">전체 공고 보기</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = list.map(j => {
+        const isRev = reviewedSet.has(j.id);
+        const isPlan = plannedSet.has(j.id);
+        const urg = isUrgentJob(j);
+        const primaryUrl = j.urls[0] || "#";
+        return `
+          <article class="px-4 py-4 flex flex-col gap-2.5 ${isRev && !isPlan ? "opacity-60" : ""}">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="font-label text-label-md text-light-on-surface-variant truncate">${escapeHtml(j.company)}</span>
+                <span class="text-light-on-surface-variant">·</span>
+                <span class="font-label text-label-sm shrink-0 ${j.tier === "1티어" ? "text-on-match-container font-semibold" : "text-light-on-surface-variant"}">${escapeHtml(j.tier)}</span>
+                <span class="text-light-on-surface-variant">·</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant shrink-0">${escapeHtml(j.site)}</span>
+              </div>
+              <span class="font-mono text-mono-sm tabular-nums shrink-0 ${urg ? "text-on-urgent-container font-semibold" : "text-light-on-surface-variant"}">${escapeHtml(j.dLabel)}</span>
+            </div>
+
+            <div>
+              <h2 class="font-title text-title-md text-light-on-surface">${escapeHtml(j.title)}</h2>
+              <p class="font-label text-label-sm text-light-on-surface-variant mt-0.5">${escapeHtml(j.career)} · ${escapeHtml(j.region)} · 마감 ${escapeHtml(j.deadlineIso || j.deadline)}</p>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5">
+              ${j.match.slice(0, 4).map(s => `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-sm"><span class="w-1.5 h-1.5 rounded-full bg-match" aria-hidden="true"></span>${escapeHtml(s)}</span>`).join("")}
+              ${j.gap.slice(0, 2).map(s => `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm"><span class="w-1.5 h-1.5 rounded-full bg-gap" aria-hidden="true"></span>${escapeHtml(s)}</span>`).join("")}
+            </div>
+
+            <p class="font-body text-body-sm text-light-on-surface-variant">${escapeHtml(j.note)}</p>
+
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <div class="flex items-center gap-1.5">
+                <a href="${escapeAttr(primaryUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md">
+                  <span>공고 보기</span>
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">open_in_new</span>
+                </a>
+                ${j.urls.length > 1 ? `<a href="${escapeAttr(j.urls[1])}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-2.5 py-1.5 rounded border border-light-outline-variant text-light-on-surface font-label text-label-md">공고2</a>` : ""}
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button data-plan="${escapeAttr(j.id)}" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border ${isPlan ? "bg-light-tertiary text-light-on-tertiary border-light-tertiary" : "bg-light-surface-container-lowest border-light-outline-variant text-light-on-surface"} font-label text-label-md">
+                  <span class="material-symbols-outlined ${isPlan ? "icon-filled" : ""} text-[15px]" aria-hidden="true">${isPlan ? "bookmark_added" : "bookmark_add"}</span>
+                  <span>${isPlan ? "예정됨" : "지원예정"}</span>
+                </button>
+                <button data-review="${escapeAttr(j.id)}" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border ${isRev ? "bg-match-container border-transparent text-on-match-container" : "bg-light-surface-container-lowest border-light-outline-variant text-light-on-surface"} font-label text-label-md">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">${isRev ? "task_alt" : "check_circle"}</span>
+                  <span>${isRev ? "검토됨" : "검토"}</span>
+                </button>
+              </div>
             </div>
           </article>
         `;
       }).join("");
     }
 
-    function bindChips(containerId, key) {
-      const box = document.getElementById(containerId);
-      box.addEventListener("click", (e) => {
-        const btn = e.target.closest(".chip");
-        if (!btn) return;
-        if (btn.id === "urgentToggle") {
-          state.urgentOnly = !state.urgentOnly;
-          btn.classList.toggle("active", state.urgentOnly);
-          render();
-          return;
-        }
-        box.querySelectorAll(".chip:not(#urgentToggle)").forEach(c => c.classList.remove("active"));
-        btn.classList.add("active");
-        state[key] = btn.dataset.val;
+    function render() {
+      updateCounts();
+      updateTabUI();
+      const list = getFilteredList();
+      renderDesktop(list);
+      renderMobile(list);
+    }
+
+    function togglePlan(id) {
+      if (plannedSet.has(id)) {
+        plannedSet.delete(id);
+        showToast("지원 예정에서 해제했습니다");
+      } else {
+        plannedSet.add(id);
+        showToast("지원 예정에 담았습니다");
+      }
+      schedulePush();
+      render();
+    }
+
+    function toggleReview(id) {
+      if (reviewedSet.has(id)) reviewedSet.delete(id);
+      else reviewedSet.add(id);
+      schedulePush();
+      render();
+    }
+
+    function resetAll() {
+      state = { tab: "ALL", query: "", tier: "ALL", site: "ALL", sort: "tier_deadline", selectedId: JOBS[0]?.id || "" };
+      document.getElementById("dSearchInput").value = "";
+      document.getElementById("mSearchInput").value = "";
+      document.getElementById("dTierSelect").value = "ALL";
+      document.getElementById("dSiteSelect").value = "ALL";
+      document.getElementById("mSiteSelect").value = "ALL";
+      document.getElementById("dSortSelect").value = "tier_deadline";
+      document.getElementById("mSortSelect").value = "tier_deadline";
+      render();
+    }
+
+    async function copyPlannedList() {
+      const planned = JOBS.filter(j => plannedSet.has(j.id)).sort((a, b) => a.tierRank - b.tierRank || deadlineScore(a) - deadlineScore(b));
+      if (!planned.length) {
+        showToast("지원 예정 공고가 없습니다");
+        return;
+      }
+      const text = [
+        `[지원 예정 공고 ${planned.length}건]`,
+        ...planned.map((j, i) => `${i + 1}. [${j.tier}][${j.dLabel}] ${j.company} - ${j.title}\n   ${j.urls.join(" , ")}`),
+      ].join("\n");
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(`지원 예정 ${planned.length}건을 클립보드에 복사했습니다`);
+      } catch (e) {
+        prompt("아래 목록을 복사하세요:", text);
+      }
+    }
+
+    // Event delegation
+    document.body.addEventListener("click", (e) => {
+      const tabBtn = e.target.closest(".d-tab, .m-tab");
+      if (tabBtn) {
+        state.tab = tabBtn.dataset.tab;
         render();
-      });
+        return;
+      }
+      const planBtn = e.target.closest("[data-plan]");
+      if (planBtn) {
+        e.stopPropagation();
+        togglePlan(planBtn.dataset.plan);
+        return;
+      }
+      const revBtn = e.target.closest("[data-review]");
+      if (revBtn) {
+        e.stopPropagation();
+        toggleReview(revBtn.dataset.review);
+        return;
+      }
+      const selBtn = e.target.closest("[data-select]");
+      if (selBtn) {
+        state.selectedId = selBtn.dataset.select;
+        render();
+        return;
+      }
+      const actBtn = e.target.closest("[data-action='reset']");
+      if (actBtn) {
+        resetAll();
+      }
+    });
+
+    function syncInputs(q, site, sort) {
+      document.getElementById("dSearchInput").value = q;
+      document.getElementById("mSearchInput").value = q;
+      document.getElementById("dSiteSelect").value = site;
+      document.getElementById("mSiteSelect").value = site;
+      document.getElementById("dSortSelect").value = sort;
+      document.getElementById("mSortSelect").value = sort;
     }
 
-    bindChips("tierChips", "tier");
-    bindChips("siteChips", "site");
-    bindChips("statusChips", "status");
+    document.getElementById("dSearchInput").addEventListener("input", e => { state.query = e.target.value; document.getElementById("mSearchInput").value = state.query; render(); });
+    document.getElementById("mSearchInput").addEventListener("input", e => { state.query = e.target.value; document.getElementById("dSearchInput").value = state.query; render(); });
+    document.getElementById("dTierSelect").addEventListener("change", e => { state.tier = e.target.value; render(); });
+    document.getElementById("dSiteSelect").addEventListener("change", e => { state.site = e.target.value; document.getElementById("mSiteSelect").value = state.site; render(); });
+    document.getElementById("mSiteSelect").addEventListener("change", e => { state.site = e.target.value; document.getElementById("dSiteSelect").value = state.site; render(); });
+    document.getElementById("dSortSelect").addEventListener("change", e => { state.sort = e.target.value; document.getElementById("mSortSelect").value = state.sort; render(); });
+    document.getElementById("mSortSelect").addEventListener("change", e => { state.sort = e.target.value; document.getElementById("dSortSelect").value = state.sort; render(); });
+    document.getElementById("dResetBtn").addEventListener("click", resetAll);
+    document.getElementById("mResetBtn").addEventListener("click", resetAll);
+    document.getElementById("dCopyPlannedBtn").addEventListener("click", copyPlannedList);
+    document.getElementById("mCopyPlannedBtn").addEventListener("click", copyPlannedList);
 
-    document.getElementById("q").addEventListener("input", (e) => {
-      state.q = e.target.value;
-      render();
-    });
-    document.getElementById("sortBy").addEventListener("change", (e) => {
-      state.sortBy = e.target.value;
-      render();
-    });
-    document.getElementById("cards").addEventListener("click", (e) => {
-      const btn = e.target.closest(".toggle-check");
-      if (!btn) return;
-      const card = btn.closest(".card");
-      const id = card.dataset.id;
-      if (state.checked.has(id)) state.checked.delete(id);
-      else state.checked.add(id);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify([...state.checked]));
-      render();
-    });
-
-    // KPI quick filter clicks
-    document.getElementById("kpiAll").addEventListener("click", () => {
-      state.tier = "ALL"; state.site = "ALL"; state.status = "ALL"; state.urgentOnly = false;
-      syncChips(); render();
-    });
-    document.getElementById("kpiT1").addEventListener("click", () => {
-      state.tier = "1티어"; state.urgentOnly = false;
-      syncChips(); render();
-    });
-    document.getElementById("kpiUrgent").addEventListener("click", () => {
-      state.urgentOnly = !state.urgentOnly;
-      syncChips(); render();
-    });
-    document.getElementById("kpiUnreviewed").addEventListener("click", () => {
-      state.status = "UNREVIEWED"; state.urgentOnly = false;
-      syncChips(); render();
-    });
-
-    function syncChips() {
-      document.querySelectorAll("#tierChips .chip").forEach(c => c.classList.toggle("active", c.dataset.val === state.tier));
-      document.querySelectorAll("#siteChips .chip").forEach(c => c.classList.toggle("active", c.dataset.val === state.site));
-      document.querySelectorAll("#statusChips .chip:not(#urgentToggle)").forEach(c => c.classList.toggle("active", c.dataset.val === state.status));
-      document.getElementById("urgentToggle").classList.toggle("active", state.urgentOnly);
+    // Sync modal
+    const modal = document.getElementById("syncModal");
+    function openModal() {
+      document.getElementById("ghTokenInput").value = getToken();
+      document.getElementById("syncModalMsg").textContent = getToken() ? "현재 이 기기에 동기화 토큰이 연결되어 있습니다." : "토큰 미연결 상태(현재 기기 localStorage만 사용).";
+      modal.classList.remove("hidden");
     }
+    document.getElementById("openSyncBtnDesktop").addEventListener("click", openModal);
+    document.getElementById("openSyncBtnMobile").addEventListener("click", openModal);
+    document.getElementById("closeSyncModal").addEventListener("click", () => modal.classList.add("hidden"));
+    modal.addEventListener("click", e => { if (e.target === modal) modal.classList.add("hidden"); });
 
-    updateKpis();
+    document.getElementById("saveTokenBtn").addEventListener("click", async () => {
+      const val = document.getElementById("ghTokenInput").value.trim();
+      if (!val) {
+        document.getElementById("syncModalMsg").textContent = "토큰을 입력하세요.";
+        return;
+      }
+      localStorage.setItem(LS_TOKEN, val);
+      await pullRemoteState(true, true);
+      await pushRemoteState();
+      modal.classList.add("hidden");
+      showToast("기기 동기화가 연결되었습니다");
+    });
+
+    document.getElementById("pullSyncBtn").addEventListener("click", async () => {
+      await pullRemoteState(false);
+      modal.classList.add("hidden");
+    });
+
+    document.getElementById("clearTokenBtn").addEventListener("click", () => {
+      localStorage.removeItem(LS_TOKEN);
+      setSyncBadge("", false);
+      document.getElementById("ghTokenInput").value = "";
+      document.getElementById("syncModalMsg").textContent = "연결이 해제되었습니다.";
+      showToast("동기화 연결 해제됨");
+    });
+
     render();
+    pullRemoteState(true);
   </script>
 </body>
 </html>

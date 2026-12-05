@@ -129,7 +129,7 @@
 
         <div class="flex items-center gap-3 shrink-0">
           <span id="syncStatusDesktop" class="font-label text-label-sm text-light-on-surface-variant"></span>
-          <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">2026-12-06 03:35</span>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">2026-12-06 03:43</span>
           <button id="openSyncBtnDesktop" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-light-outline-variant text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container font-label text-label-md transition-colors">
             <span class="material-symbols-outlined text-[15px]" aria-hidden="true">cloud_sync</span>
             <span>기기 동기화</span>
@@ -153,7 +153,7 @@
               <span class="material-symbols-outlined text-[14px]" aria-hidden="true">cloud_sync</span>
               <span>동기화</span>
             </button>
-            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">12-06 03:35</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">12-06 03:43</span>
           </div>
         </div>
 
@@ -355,10 +355,12 @@
       return new Set(fallbackArr);
     }
 
+    const hasLocalPlanned = (() => { try { return localStorage.getItem(LS_PLANNED) !== null; } catch (e) { return false; } })();
+    const hasLocalReviewed = (() => { try { return localStorage.getItem(LS_REVIEWED) !== null; } catch (e) { return false; } })();
     let reviewedSet = loadSet(LS_REVIEWED, JOBS.filter(j => j.excluded).map(j => j.id));
     let plannedSet = loadSet(LS_PLANNED, JOBS.filter(j => j.inBoard).map(j => j.id));
     let remoteSha = null;
-    let syncTimer = null;
+    let pushChain = Promise.resolve();
 
     let state = {
       tab: "UNREVIEWED",
@@ -407,8 +409,12 @@
       try { return (localStorage.getItem(LS_TOKEN) || "").trim(); } catch (e) { return ""; }
     }
 
-    async function pullRemoteState(silent = true, mergeLocal = false) {
+    async function pullRemoteState(silent = true, mergeLocal = false, force = false) {
       const token = getToken();
+      // 토큰 미연결 상태에서 이미 기기 로컬 변경이 있으면 새로고침 시 정적 state.json으로 덮어쓰지 않는다
+      if (!token && !force && (hasLocalPlanned || hasLocalReviewed)) {
+        return;
+      }
       try {
         let data = null;
         if (token) {
@@ -428,12 +434,10 @@
         }
         if (data) {
           if (Array.isArray(data.planned)) {
-            const base = mergeLocal ? [...plannedSet] : JOBS.filter(j => j.inBoard).map(j => j.id);
-            plannedSet = new Set([...base, ...data.planned]);
+            plannedSet = mergeLocal ? new Set([...plannedSet, ...data.planned]) : new Set(data.planned);
           }
           if (Array.isArray(data.reviewed)) {
-            const baseRev = mergeLocal ? [...reviewedSet] : [];
-            reviewedSet = new Set([...baseRev, ...data.reviewed]);
+            reviewedSet = mergeLocal ? new Set([...reviewedSet, ...data.reviewed]) : new Set(data.reviewed);
           }
           persistLocal();
           render();
@@ -495,8 +499,7 @@
     function schedulePush() {
       persistLocal();
       if (!getToken()) return;
-      clearTimeout(syncTimer);
-      syncTimer = setTimeout(pushRemoteState, 500);
+      pushChain = pushChain.then(() => pushRemoteState()).catch(() => {});
     }
 
     function deadlineScore(j) {
@@ -921,7 +924,7 @@
     });
 
     document.getElementById("pullSyncBtn").addEventListener("click", async () => {
-      await pullRemoteState(false);
+      await pullRemoteState(false, false, true);
       modal.classList.add("hidden");
     });
 
